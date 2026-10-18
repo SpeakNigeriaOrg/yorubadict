@@ -1,68 +1,41 @@
-# How this dictionary works
+# How yorubadict works
 
-Documents for anyone changing this codebase, or trying to understand why it does
-what it does. The main [README](../README.md) covers features in depth. These
-documents cover structure, data and history.
+**yorubadict.com is a free Yorùbá–English dictionary that shows how Yorùbá builds words from other words.** Speak Nigeria, a nonprofit, runs it, and every entry comes from Wiktionary. These documents are for anyone joining the project: what the site does, how the data reaches it, why the code is built the way it is, and which parts break easily. They assume no knowledge of Yorùbá, Wiktionary or our repos.
 
-## Read in this order
-
-| | Document | Answers |
-|---|---|---|
-| 1 | [lessons.md](lessons.md) | What went wrong, what the code does about it now, and where. **Everything else cites it** |
-| 2 | [data-model.md](data-model.md) | How a word is represented in Wiktionary, Kaikki, kaikki-yoruba and here, field by field, and **which facts the source never states** (the reason for most of the guessing logic) |
-| 3 | [context-and-data-flow.md](context-and-data-flow.md) | Which systems surround this repo, and the path a fact takes to the screen |
-| 4 | [integrations.md](integrations.md) | Each external system's contract, cadence, auth and failure mode |
-| 5 | [entry-identity.md](entry-identity.md) | Why an entry's id isn't stable, and the life of an address |
-| 6 | [weekly-refresh.md](weekly-refresh.md) | What happens every Monday, as a sequence |
-| 7 | [containers.md](containers.md) | What runs where, and which code is shared on purpose |
-| 8 | [decisions.md](decisions.md) | The choices made among alternatives, and what they cost |
-| 9 | [runbook.md](runbook.md) | What to do when the issue opens, a deploy fails, a link breaks… |
-| — | [glossary.md](glossary.md) | Words this codebase uses in a specific sense |
-
-Tool-specific guides stay next to their tools:
-[tools/slugs/README.md](../tools/slugs/README.md) (addresses, the weekly sheet)
-and [tools/wiktionary/README.md](../tools/wiktionary/README.md) (writing to
-Wiktionary).
-
-## How the documents connect
-
-Each subtle point is written down **once**, as a numbered lesson. Everything
-else refers to it:
+## The project in one picture
 
 ```mermaid
 flowchart LR
-  L[("lessons.md<br/>L1…L45")]
-  D["data-model.md<br/>gaps G1…G12"] --> L
-  C["context & data flow<br/>edge labels"] --> L
-  I["integrations.md"] --> L
-  E["entry-identity.md"] --> L
-  W["weekly-refresh.md"] --> L
-  A["decisions.md<br/>ADR-1…13"] --> L
-  R["runbook.md"] --> L
-  L -- "Lives in: …" --> code["source files"]
-  L -- "Learned in: …" --> git["commits"]
-  L -- "index by file" --> code
+  W["Wiktionary<br/>volunteers write entries"] --> K["Kaikki<br/>converts Wiktionary to JSON"]
+  K --> KY["kaikki-yoruba<br/>our repo: normalizes the Yorùbá records,<br/>weekly release"]
+  KY --> YD["yorubadict<br/>this repo: links words,<br/>builds the site"]
+  YD --> R(["Readers at yorubadict.com"])
+  YD -. "gaps listed on /contribute" .-> W
 ```
 
-So any level of abstraction leads back to the concrete case. A diagram edge in
-the data flow carries `L14`. L14 is `ilé` showing "derived from lè, le, lé" and
-what `matchedBy` now does about it. L14's "Lives in" names
-`build/lib/relationships.mjs`, and the [index at the end of
-lessons.md](lessons.md#by-file) runs back the other way, from a file to the
-lessons it carries.
+We hold no words of our own. A fix to a definition is made on Wiktionary and reaches the site about a week later. Most of the code exists because Wiktionary records which *spelling* a word is built from, while a dictionary page needs to know which *meaning*. The [Primer](primer.md) explains the difference, and [data-model.md](data-model.md#the-gaps) lists each case.
 
-## Keeping it true
+## How to read these documents
 
-- **When you learn something the hard way, add a lesson.** Use the next number
-  (L46…) and give it a case, a rule, the files and the commit. Cite it from the
-  diagram or table where it applies.
-- **Cite lessons where the rule lives.** A comment like `// L13: case must agree
-  in the fallback tiers` next to the code, and `(L13)` in a commit message. The
-  numbers never change, so these references don't rot.
-- **When a lesson stops being true, strike it through and say why.** Don't
-  delete or renumber it.
-- **Measurements are dated.** Figures in these documents are from build-17
-  (2026-09-21) or from upstream data fetched on 2026-10-17, unless they say
-  otherwise. They drift weekly. The rules shouldn't.
-- **Diagrams are Mermaid**, so they render on GitHub and change in the same pull
-  request as the code they describe.
+| Group | Documents | When to read |
+|---|---|---|
+| **Start here** | [Primer](primer.md), [Product tour](product-tour.md), [Getting started](getting-started.md) | Day one, in order. About 30 minutes |
+| **How it works** | [Context and data flow](context-and-data-flow.md), [Data model](data-model.md), [Weekly refresh](weekly-refresh.md), [Containers](containers.md), [Entry identity](entry-identity.md), [Decisions](decisions.md) | First week, in order |
+| **Reference** | [Lessons](lessons.md), [Glossary](glossary.md), [Integrations](integrations.md), [Runbook](runbook.md) | As needed. Before changing a file, look it up in the [Lessons index](lessons.md#by-file) |
+| **Current state** | [Testing](testing.md), [Candidate revisions](revisions.md) | Dated snapshots of what is tested and what could change. They go out of date |
+
+Three kinds of numbered reference appear throughout:
+
+- **L1–L45** are **lessons**: recorded failures, each with the rule adopted and the files that hold it ([lessons.md](lessons.md)).
+- **G1–G12** are **gaps**: facts the dictionary needs that Wiktionary doesn't state ([data-model.md](data-model.md#the-gaps)).
+- **ADR-1–13** are **decisions**: choices among alternatives, and what they cost ([decisions.md](decisions.md)).
+
+Tool guides are kept next to their tools: [tools/slugs/README.md](../tools/slugs/README.md) (addresses, the weekly sheet) and [tools/wiktionary/README.md](../tools/wiktionary/README.md) (writing to Wiktionary). A shared, commentable copy of these documents is in a Claude Docs artifact, "How yorubadict works", with one tab per file; this folder is the source of truth.
+
+## Keeping it accurate
+
+- **When you find and fix a failure, add a lesson** with the next number (L46…): the case, the rule, the files and the commit. Numbers don't change, so a code comment like `// L13` or a commit message citing `(L13)` stays valid.
+- **When a lesson stops being true, strike it through and say why.** Don't delete or renumber it.
+- **Measurements are dated.** Figures are from build-17 to build-20 (September–October 2026) unless stated otherwise.
+- **Check claims against code, not comments.** A review of these documents found comments and READMEs that no longer matched the code (for example the Wiktionary tool's throttle).
+- **Diagrams are Mermaid**, so they render on GitHub and change in the same pull request as the code they describe.

@@ -1,34 +1,22 @@
 # Entry identity and the life of an address
 
-Wiktionary has no stable identifier for a word. This document explains how the
-dictionary keeps one anyway: what identifies an entry at each layer, what
-breaks each identifier, and the states an address passes through as Wiktionary
-changes underneath it.
+Wiktionary has no stable identifier for a word. This document explains how the dictionary keeps one anyway: what identifies an entry at each layer, what breaks each identifier, and the states an address passes through as Wiktionary changes.
 
-The rules come from [L16](lessons.md#l16) and [L25](lessons.md#l25)–[L30](lessons.md#l30).
-The code is `build/lib/continuity.mjs`, `build/lib/slugs.mjs`,
-`tools/slugs/lib/changes.mjs` and `tools/slugs/rekey.mjs`. For week-to-week
-operation, see [tools/slugs/README.md](../tools/slugs/README.md).
+The rules come from [L16](lessons.md#l16) and [L25](lessons.md#l25)–[L30](lessons.md#l30). The code is `build/lib/continuity.mjs`, `build/lib/slugs.mjs`, `tools/slugs/lib/changes.mjs` and `tools/slugs/rekey.mjs`. For week-to-week operation, see [tools/slugs/README.md](../tools/slugs/README.md).
 
 ---
 
 ## Three identifiers, three owners
 
-| Identifier | Example | Owned by | Stable across… | Breaks when… |
+| Identifier | Example | Owned by | Stable across… | Changes when… |
 |---|---|---|---|---|
 | Page + section position | page `kọ`, `===Etymology 5===`, `====Verb====` | Wiktionary editors | Nothing guaranteed | An etymology is added or reordered (renumbering), a POS is corrected, or a page is split or moved |
-| Kaikki id | `en-kọ-yo-verb-GyIdbR6y` | wiktextract (hash), kaikki-yoruba (picks the first sense) | One build | **Any change to the first sense's text**, a page move or split, a POS correction, a sense added above the first, a `{{senseid}}` added ([L25](lessons.md#l25)) |
-| Address | `/yo/ko/write` | **This repo** (`data/url-slugs.json`) | Indefinitely. That is its purpose ([L26](lessons.md#l26)) | Only by a person's decision on the weekly sheet. Afterwards the old address 301s |
+| Kaikki id | `en-kọ-yo-verb-GyIdbR6y` | wiktextract (hash), kaikki-yoruba (takes the first sense) | One build | **The first sense's text changes**, a page moves or splits, a POS is corrected, a sense is added above the first, a `{{senseid}}` is added ([L25](lessons.md#l25)) |
+| Address | `/yo/ko/write` | **This repo** (`data/url-slugs.json`) | Indefinitely. That is its purpose ([L26](lessons.md#l26)) | Only by a person's decision on the weekly sheet. Afterwards the old address returns 301 |
 
-The id is `en-<page title>-yo-<pos>-<8-character hash of the first sense>`. The
-hash tail (`GyIdbR6y`) usually survives a page move or a POS correction, and the
-whole id survives as a *sense* id when senses are added or removed below it. Both
-facts are evidence the matcher uses.
+The id is usually `en-<page title>-yo-<pos>-<8-character hash>`, or ends `-yo:<name>` when the first sense has a `{{senseid}}`. The hash tail (`GyIdbR6y`) usually survives a page move or a POS correction, and the whole id survives as a *sense* id when senses are added or removed below it. The matcher uses both facts as evidence.
 
-**No better id is available.** An id built from the etymology number breaks on
-every renumbering. One built from the spelling can't tell `kọ` "write" from `kọ`
-"stub". So identity across weeks is *decided*, from evidence, every build
-([G10](data-model.md#the-gaps)).
+**No more stable id is available.** An id built from the etymology number changes on every renumbering. One built from the spelling can't tell `kọ` "write" from `kọ` "stub". So identity across weeks is *decided*, from evidence, on every build ([G10](data-model.md#the-gaps)).
 
 Real cases:
 
@@ -37,16 +25,14 @@ Real cases:
 | "Èkìtì" deleted from `ẹrẹja`'s definition | New hash, so a new id |
 | Page `i` split by language | Five ids renamed (build-17) |
 | Two parts of speech corrected | New ids, same hash tail |
-| `ẹni`'s pronoun headword template removed (it had read `ọ̀wọn`) | Same id; **spelling** changed `owon` → `eni` |
+| `ẹni`'s pronoun headword template removed (it had read `ọ̀wọn`) | Same id; the **spelling** changed from `owon` to `eni` |
 | `Okù`'s first sense deleted | Id survived via another sense; the address word "contextually" no longer fits |
 
 ---
 
 ## How a vanished id is matched to an arriving one
 
-Every build compares *orphans* (ledger records whose id is gone) against
-*arrivals* (entries with no ledger record), using snapshots of what the orphan
-used to say (`data/address-history.json`, or last week's `entries.json`).
+Every build compares *orphans* (ledger records whose id is gone) with *arrivals* (entries with no ledger record), using snapshots of what each orphan used to say (`data/address-history.json`, or last week's `entries.json`).
 
 ```mermaid
 flowchart TD
@@ -64,24 +50,15 @@ flowchart TD
   one -- no --> probable
 ```
 
-Overlap is *coverage*, not Jaccard: the share of the smaller definition set's
-words found in the larger. The commonest edit adds to a definition ("musket,
-rifle" became "musket, rifle, Dane gun"), and that is the same word. Id evidence
-is settled before meaning because the two pronouns on `i` have near-identical
-definitions. On meaning alone each looked like either, which hid that each still
-had its own hash ([L25](lessons.md#l25)).
+Overlap is *coverage*, not Jaccard: the share of the smaller definition set's words found in the larger. The most common edit adds to a definition ("musket, rifle" became "musket, rifle, Dane gun"), and that is still the same word. Id evidence is settled before meaning because the two pronouns on `i` have near-identical definitions; on meaning alone each matched either, while each still had its own hash ([L25](lessons.md#l25)).
 
-**Flood stop.** If more than `max(25, 2% of records)` addresses are unsettled at
-once, the build stops. That is not an editor at work. It means the id scheme
-changed upstream, and that needs a programmer ([L27](lessons.md#l27)).
+**Flood stop.** If more than `max(25, 2% of records)` addresses are unmatched or only probably matched in one build, the build stops. That many changes at once means the id scheme changed upstream, and needs a programmer ([L27](lessons.md#l27)).
 
 ---
 
 ## The life of an address
 
-States of one ledger record and the page it serves. "Sheet" means the weekly
-"Dictionary changes" pull request (`tools/slugs/changes.md`). Each item kind on
-the sheet is named in capitals.
+States of one ledger record and the page it serves. "Sheet" means the weekly "Dictionary changes" pull request (`tools/slugs/changes.md`). Each item type on the sheet is named in capitals.
 
 ```mermaid
 stateDiagram-v2
@@ -90,8 +67,8 @@ stateDiagram-v2
   [*] --> Newcomer: new id, no record,<br/>no clear match
 
   state "Newcomer<br/>rule- or etymid-made address<br/>served · not in sitemap<br/>sheet: NEW WORD" as Newcomer
-  state "Named<br/>source hand/model/etymid<br/>in sitemap" as Named
-  state "Deferred<br/>provisional + deferred<br/>served · not in sitemap<br/>never asked again" as Deferred
+  state "Named<br/>source hand/model/etymid/rule<br/>in sitemap" as Named
+  state "Deferred<br/>provisional + deferred<br/>served · not in sitemap<br/>not asked again" as Deferred
   state "Matched<br/>record moved to new id<br/>(formerly, review)<br/>sheet: MATCHED" as Matched
   state "Probable rename<br/>old address 302 → new entry<br/>new entry is a Newcomer<br/>sheet: NEW WORD, same as prefilled" as Probable
   state "Left<br/>302 → spelling page,<br/>or /?q= if none<br/>sheet: WORD LEFT" as Left
@@ -121,38 +98,26 @@ stateDiagram-v2
   Unfit --> Named: word: changed<br/>(old address → retired, 301)
 ```
 
-What each state promises a visitor holding the old link:
+What each state means for someone holding the old link:
 
 | State | The old link… | In sitemap? | Waiting on |
 |---|---|---|---|
 | Named | Works | Yes | — |
-| Newcomer | (there is no old link) | **No**, because the name is a guess meant to be replaced | A word on the sheet |
-| Deferred | (rule-made link works) | No | Nothing. Kept for a page awaiting deletion on Wiktionary (e.g. the capital-I `Iyalaṣẹ` duplicate) |
-| Matched | Works, same address | Yes | A person to glance at it |
+| Newcomer | (there is no old link) | **No**, because the name is a placeholder | A word on the sheet |
+| Deferred | (the rule-made link works) | No | Nothing. Used for a page awaiting deletion on Wiktionary (e.g. the capital-I `Iyalaṣẹ` duplicate) |
+| Matched | Works, same address | Yes | A person to check it |
 | Probable rename | **302** to the likely new entry | Old: no; new: no until named | `same as:` |
 | Left | **302** to `/yo/<spelling>`, or `/?q=<word>` | No | `gone: yes`, or a later match |
 | Gone | **302**, indefinitely | No | — |
 | Spelling drifted | Works at the old spelling | Yes | `move: yes` |
 | Word may not fit | Works | Yes | A new word, or nothing |
 
-Rules that cut across states:
+Rules that apply across states:
 
-- **A 301 is minted only for a reviewed address that changes, and only once the
-  ledger is `published`** ([L29](lessons.md#l29)). The old `[spelling, word]`
-  goes into `retired`, and `prerender.mjs` writes it into `_redirects`. A
-  provisional placeholder being filled in is not a move and mints nothing.
-- **A 302 means "this may point somewhere else next week".** It is used for
-  every address waiting on a person, so nothing is cached as permanent.
-- **An empty line on the sheet waits.** Items are computed from the ledger as it
-  stands, not as events, so leaving one for a week loses nothing.
-- **Contradictions are refused whole.** For example, the same address given as
-  `same as` for two new words, or marked both `gone` and `same as`. The check on
-  the PR says why, and nothing is applied until it's fixed.
-- **The build never writes the ledger.** Automatic matches are written by
-  `rekey.mjs` in the refresh job, and decisions by `changes.yml` on merge. The
-  build only *serves* the safe form ([L26](lessons.md#l26)).
+- **A 301 is created only once the ledger is `published`** ([L29](lessons.md#l29)). On the sheet, a confirmed move or rename puts the old `[spelling, word]` into `retired`, and `prerender.mjs` writes it into `_redirects`. `ledger.py` (`merge`) applies the same check and also exempts provisional records, since filling in a placeholder isn't a move.
+- **A 302 means "this may point somewhere else next week".** It is used for every address waiting on a person, so nothing is cached as permanent.
+- **An empty line on the sheet waits.** Items are computed from the ledger as it stands, not as events, so leaving one for a week loses nothing.
+- **Contradictions are refused as a whole.** For example, the same address given as `same as` for two new words, or marked both `gone` and `same as`. The check on the PR says why, and nothing is applied until it's fixed.
+- **The build never writes the ledger.** Automatic matches are written by `rekey.mjs` in the refresh job, and decisions by `changes.yml` on merge. The build only *serves* the safe form ([L26](lessons.md#l26)).
 
-One inconsistency to know about: `slugs.mjs` keeps newcomers and `deferred`
-records out of the sitemap, but a ledger record marked `provisional` **without**
-`deferred` is listed. The weekly flow never writes that combination, but
-`tools/slugs/seed.py`'s rule-made floor can. At build-17 no such record exists.
+One inconsistency: `slugs.mjs` keeps newcomers and `deferred` records out of the sitemap, but a ledger record marked `provisional` **without** `deferred` is listed. The weekly flow never writes that combination, but `tools/slugs/seed.py`'s rule-made fallback can. At build-20 no such record exists.
