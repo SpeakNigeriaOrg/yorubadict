@@ -554,6 +554,7 @@ on mobile.
 | `word_skipped` | the "Skipping word…" path | `game`, `levelId`, `word`, `attemptsBeforeSkip` |
 | `word_back` | previous-word handler | `game` |
 | `level_complete` | `loadLevel` advancing past the last word | `game`, `levelId`, `category`, `wordCount`, `durationMs`, `totalWrong` |
+| `level_complete` (Yorùbá suite games) | a round's finale (engine/analytics.js in the games repo) | the same; `levelId` is `<game> <path step>` or `<game> free play L<n>`, `category` is `path` or `free_play` |
 | `level_abandoned` | `pagehide` only — see below | `game`, `levelId`, `wordsAttempted` |
 | `share_link_created` | share control, after routing exists | `game`, `levelId`, `category`, `method` |
 | `share_link_opened` | arrival with a share parameter | `game`, `levelId` |
