@@ -54,6 +54,10 @@ auto-deploys on every push to `main`.
 Everything below this line is implementation detail — useful if you're
 contributing, auditing data quality, or just curious how it works.
 
+For the structure rather than the features — the systems around this repo, how a
+word's data changes from Wiktionary to here, and the numbered lessons behind the
+subtle parts — start at [docs/](docs/README.md).
+
 ## Quick start
 
 ```
