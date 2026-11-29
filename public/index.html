@@ -57,7 +57,12 @@
      Preloading all eleven is not the fix either: preload downloads whether the
      page needs the file or not, and the front page has no italics on it. If
      this is ever revisited, the thing to try is per-page preloads out of
-     build/lib/prerender.mjs, which already writes a different head per page. -->
+     build/lib/prerender.mjs, which already writes a different head per page.
+
+     2026-11-29: the file counts above are the old split fonts. A word page now
+     needs about five (Noto Serif, its italic, Noto Sans, Plex Mono, IPA Mono)
+     and the italic is one 63KB file, so this is worth measuring again before
+     anyone relies on it. -->
 <!-- Web fonts are declared in style.css and served from /fonts on this
      origin. They used to be a preload to fonts.googleapis.com, which cost 8
      points of the mobile PageSpeed score on its own - not for its bytes but

@@ -84,7 +84,7 @@ Lessons with **no** test or check behind them:
 | L29 the `published` gate | A rename stops creating its 301. `changes-sheet.test.mjs` covers a move on a published ledger. Untested: the same gate in `ledger.py` (`merge`), and the unpublished branch in either copy | `tools/slugs/lib/ledger.py`, `tools/slugs/lib/changes.mjs` |
 | L31–L37 writing to Wiktionary | Everything: alignment gate, insertion position, two pointers on one template, worksheet keys, name rules, audit record | `tools/wiktionary/` has no tests. Each fix was checked by hand against the 114 queue pages |
 | L42 served headers | The Cloudflare dashboard overriding `_headers` again | Outside the repo |
-| L44 font coverage | A font subset that drops `ẹ`, `ọ` or the tone marks | `style.css`, `public/fonts/` |
+| L44, L46 font coverage | A font file that drops `ẹ`, `ọ` or the tone marks, or a split that puts a letter and its marks in different files | `style.css`, `public/fonts/` |
 
 Modules with no test file: `wiktionary-tasks.mjs`, `search-index.mjs` and `english-relevance.js` (reached only through `check:search` on real data), `building-blocks.mjs`, `mentioned-words.mjs`, `loadEntries.mjs`, `entry-render.js` (reached only through prerender), and all Python under `tools/wiktionary`.
 
@@ -156,7 +156,7 @@ Ranked by the cost of the regression each would catch, cheapest first within a r
 | 11 | yorubadict | **The `ilé` case end to end**: a tone-matched derived item gives a reciprocal carrying `matchedBy`, filed under "Possibly derived from" and rendered with "?" | L14 | Fixture + `entry-render` assertion |
 | 12 | yorubadict | **Find Python as `python3`, `python` or `py`**, and fail loudly in CI when it's missing | 9 tests skipped on Windows with no message | A few lines |
 | 13 | yorubadict | **A served-headers check**: fetch `/app.js` and a font from yorubadict.com and compare `Cache-Control` with `_headers` | L42: a dashboard setting nothing in the repo can see | A scheduled script |
-| 14 | yorubadict | **Font coverage**: every code point in shipped headwords and IPA falls inside a shipped `unicode-range` | L44 | Was done by hand in `156fcd3` |
+| 14 | yorubadict | **Font coverage**: every code point in shipped headwords is in the Noto Serif file, and every IPA code point in IPA Mono | L44 | Was done by hand in `156fcd3` |
 | 15 | yorubadict | **A contract check on the fetched release**: field presence and types (`etymologyNumber` string or null, sense relation arrays), run at load | Upstream shape changes, named before they become wrong output | Generalizes the floors; the consumer-side half of item 3 |
 
 Items 1, 2, 3 and 8 change how much the other tests are worth, so they come first.

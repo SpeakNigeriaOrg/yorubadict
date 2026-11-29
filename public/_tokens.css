@@ -30,10 +30,10 @@
   --accent-videos:  #2E6F9E;  /* sky blue     */
 
   /* ===== TYPOGRAPHY ===== */
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body:    'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Noto Serif', Georgia, serif;
+  --font-body:    'Noto Sans', 'Segoe UI', system-ui, sans-serif;
   --font-mono:    'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
-  --font-yoruba:  'Noto Serif', 'Charis SIL', Georgia, serif; /* robust diacritic support */
+  --font-yoruba:  'Noto Serif', 'Charis SIL', Georgia, serif; /* same as display now; kept for the dictionary */
 
   /* ===== SPACING / TYPE SCALE ===== */
   --step--1: clamp(0.83rem, 0.79rem + 0.2vw, 0.94rem);

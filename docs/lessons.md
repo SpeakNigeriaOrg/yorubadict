@@ -535,6 +535,8 @@ All of it goes to one weekly pull request. An address change stops the build onl
 
 **Lives in.** `public/style.css`, `public/fonts/`, `build/assets/`. **Learned in.** `156fcd3`, `591a03c`, `37a40ac`.
 
+**Superseded in part (2026-11-29).** The text faces are no longer Google subsets; see [L46](#l46). The IPA rule stands.
+
 <a id="l45"></a>
 ### L45. The first paint comes before the dictionary download
 
@@ -577,3 +579,12 @@ Before changing one of these files, read the lessons listed against it.
 | kaikki-yoruba `src/lib/normalizer.mjs` | [L16](#l16), [L17](#l17), [L19](#l19), [L22](#l22) |
 | kaikki-yoruba `src/lib/morphemeResolution.mjs` | [L8](#l8), [L20](#l20) |
 | kaikki-yoruba `src/lib/dialectSynonyms.mjs`, `relationDebris.mjs` | [L18](#l18) |
+
+<a id="l46"></a>
+### L46. A tone mark is positioned by the font file its letter came from
+
+**Case.** With Google's split files, `o` is in the latin file and the combining underdot and tone marks are in the "vietnamese" one. A decomposed `ọ̀` (o + U+0323 + U+0300), and `m̀`, which has no precomposed form, put the letter and its marks in different files, and the browser drew the marks unattached. Precomposed `ọ` + U+0300 happened to work because both are in "vietnamese", which is why L44's fix looked complete. Fraunces also had no U+0323 at all.
+
+**Rule.** Text faces are one file each with no `unicode-range`, cut by `tools/build-fonts.py` to Latin through Latin Extended Additional plus every combining mark. Noto Serif and Noto Sans, the same scheme as speaknigeria.org and the games site.
+
+**Lives in.** `public/style.css`, `public/fonts/`, `tools/build-fonts.py`.

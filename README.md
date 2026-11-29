@@ -1238,8 +1238,10 @@ bad deploy. The file itself explains the trade in full.
 
 ## Web fonts are served from this origin
 
-Four families — Fraunces, Plus Jakarta Sans, Noto Serif, IBM Plex Mono — vendored
-into `public/fonts/` with the `@font-face` rules at the top of `style.css`.
+Noto Serif (headings and every Yorùbá word), Noto Sans (body), IBM Plex Mono, and
+DejaVu Sans Mono cut down to "IPA Mono" — vendored into `public/fonts/` with the
+`@font-face` rules at the top of `style.css`. Noto is the scheme speaknigeria.org
+and the games site use too, so `_tokens.css` stays one file across all three.
 
 They used to be a `<link rel="preload">` to `fonts.googleapis.com`, and that one
 link was costing 8 points of the mobile PageSpeed score by itself. Not for its
@@ -1251,17 +1253,30 @@ already open for the HTML. Measured with stripped test pages: bare 100, plus the
 site's own two stylesheets 100, plus that one link **92**. Self-hosting took the
 front page and `/about` from 87 to ~98.
 
-Two things about the subsets are easy to get wrong and are commented in
-`style.css` at length: it is **latin, latin-ext and vietnamese**, and the third
-is not optional — Google names it for Vietnamese, but it is the Latin Extended
-Additional range, and it is where `ẹ` (U+1EB9), `ọ` (U+1ECD) and all three
-combining tone marks live. latin-ext has only `ṣ`. Dropping vietnamese leaves
-the two commonest vowels in the language falling back to Georgia.
+**Noto Serif and Noto Sans are one file per face, with no `unicode-range`**,
+built by `tools/build-fonts.py` rather than downloaded from Google. Google splits
+a family into latin / latin-ext / vietnamese, and Yorùbá falls across the split:
+`o` is latin, `ẹ` (U+1EB9) and `ọ` (U+1ECD) and the combining tone marks are
+"vietnamese". A browser positions a mark with the file its base letter came
+from, so a decomposed `ọ̀` (o + U+0323 + U+0300) or an `m̀` drew its marks
+unattached ([L46](docs/lessons.md#l46)). The comment in `style.css` has the detail.
+
+Rebuilding (for a new weight or new characters):
+
+```bash
+curl -L -o "NotoSans[wdth,wght].ttf"         'https://github.com/google/fonts/raw/main/ofl/notosans/NotoSans%5Bwdth,wght%5D.ttf'
+curl -L -o "NotoSerif[wdth,wght].ttf"        'https://github.com/google/fonts/raw/main/ofl/notoserif/NotoSerif%5Bwdth,wght%5D.ttf'
+curl -L -o "NotoSerif-Italic[wdth,wght].ttf" 'https://github.com/google/fonts/raw/main/ofl/notoserif/NotoSerif-Italic%5Bwdth,wght%5D.ttf'
+uv run --with fonttools --with brotli python -I tools/build-fonts.py <folder with the .ttf files> public/fonts
+```
+
+It prints the `@font-face` rules; paste them over the Noto ones in `style.css`.
 
 Font **preloading was tried and reverted** — the measurement is in the comment
 in `index.html`. It improved first paint and made the largest paint worse, on
-both a word page and the front page, because a word page needs eleven font files
-and only four are common to every page.
+both a word page and the front page, because a word page then needed eleven font
+files and only four were common to every page. Since the switch to single-file
+Noto it needs about five, so that measurement is worth repeating.
 
 **Build command: `npm run build`**, output directory `public/`. This changed
 when prerendering arrived and it had to: the build now writes ~6,280 HTML files,
@@ -1332,8 +1347,9 @@ public/                            <- deploy this directory as-is
   favicon.svg
   app.js
   english-relevance.js            the ranking, shared by the browser and the checker
-  fonts/                          self-hosted woff2, latin + latin-ext +
-                                    vietnamese; @font-face is in style.css
+  fonts/                          self-hosted woff2: Noto (one file per face,
+                                    tools/build-fonts.py), Plex Mono, IPA Mono;
+                                    @font-face is in style.css
   _headers                        cache policy (and the Cloudflare setting that
                                     silently overrode it - read the comments)
   sw.js                           service worker: offline, shell + dictionary
