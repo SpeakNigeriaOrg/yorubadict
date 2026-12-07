@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T21:50:03.603Z",
+  "generatedAt": "2026-12-07T22:19:57.209Z",
   "totalEntries": 6285,
   "parseErrors": [],
   "inferredCanonicalForms": [
@@ -53074,7 +53074,7 @@
     "actionable": 4453,
     "easyWins": 9
   },
-  "kaikkiSourceDate": "2026-11-30",
-  "kaikkiReleaseTag": "build-27",
+  "kaikkiSourceDate": "2026-12-07",
+  "kaikkiReleaseTag": "build-28",
   "kaikkiParseErrorCount": 0
 }
