@@ -58126,10 +58126,15 @@
       "etymologyNumber": "1",
       "pos": "particle",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "se",
+          "placed-before"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "se",
-      "word": "placed-before",
+      "word": "question-marker",
       "written": "ṣé"
     },
     "en-ṣe-yo-verb-EjIlT~ld": {
