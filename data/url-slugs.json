@@ -37817,10 +37817,15 @@
       "etymologyNumber": "4",
       "pos": "verb",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "la",
+          "dilute-a-liquid"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "la",
-      "word": "dilute-a-liquid",
+      "word": "dilute",
       "written": "là"
     },
     "en-la-yo-verb-SYRCW2PC": {
@@ -37861,10 +37866,15 @@
       "etymologyNumber": "5",
       "pos": "verb",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "la",
+          "shine-like"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "la",
-      "word": "shine-like",
+      "word": "shine",
       "written": "là"
     },
     "en-la-yo-verb-upiAfijB": {
