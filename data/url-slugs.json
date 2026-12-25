@@ -18864,10 +18864,15 @@
       "etymologyNumber": "13",
       "pos": "verb",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "da",
+          "become"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "da",
-      "word": "become",
+      "word": "healthy",
       "written": "dá"
     },
     "en-da-yo-verb-8ae1DQCT": {
@@ -18963,10 +18968,15 @@
       "etymologyNumber": "15",
       "pos": "verb",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "da",
+          "engage"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "da",
-      "word": "engage",
+      "word": "divine",
       "written": "dá"
     },
     "en-da-yo-verb-aACs0JEy": {
@@ -18974,10 +18984,15 @@
       "etymologyNumber": "10",
       "pos": "verb",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "da",
+          "place"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "da",
-      "word": "place",
+      "word": "across",
       "written": "dá"
     },
     "en-da-yo-verb-e8yjC7Ta": {
@@ -18985,10 +19000,15 @@
       "etymologyNumber": "14",
       "pos": "verb",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "da",
+          "make"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "da",
-      "word": "make",
+      "word": "give",
       "written": "dá"
     },
     "en-da-yo-verb-eiqUdpIS": {
@@ -19062,10 +19082,15 @@
       "etymologyNumber": "16",
       "pos": "verb",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "da",
+          "act"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "da",
-      "word": "act",
+      "word": "alone",
       "written": "dá"
     },
     "en-da_duro-yo-verb-CAkW5ZN2": {
