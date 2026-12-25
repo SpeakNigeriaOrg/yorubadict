@@ -25115,10 +25115,15 @@
       "etymologyNumber": "7",
       "pos": "particle",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "gbe",
+          "gbe-particle"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "gbe",
-      "word": "gbe-particle",
+      "word": "particle",
       "written": "gbé"
     },
     "en-gbe-yo-verb-FspTCS6W": {
@@ -25148,10 +25153,15 @@
       "etymologyNumber": "6",
       "pos": "verb",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "gbe",
+          "follow"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "gbe",
-      "word": "follow",
+      "word": "next",
       "written": "gbè"
     },
     "en-gbe-yo-verb-mEOwIPH6": {
