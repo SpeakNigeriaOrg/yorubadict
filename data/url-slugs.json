@@ -44482,10 +44482,15 @@
       "etymologyNumber": "3",
       "pos": "det",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "olu",
+          "quantity"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "olu",
-      "word": "quantity",
+      "word": "how-much",
       "written": "òlú"
     },
     "en-olu-yo-noun-xRdnl~my": {
