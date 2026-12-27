@@ -33522,10 +33522,15 @@
       "etymologyNumber": "1",
       "pos": "noun",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "iye",
+          "elder"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "iye",
-      "word": "elder",
+      "word": "mother",
       "written": "iye"
     },
     "en-iye-yo-noun-Y71wZe8e": {
