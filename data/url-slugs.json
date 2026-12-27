@@ -18006,10 +18006,15 @@
       "etymologyNumber": "11",
       "pos": "verb",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "bi",
+          "cause"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "bi",
-      "word": "cause",
+      "word": "evil-reward",
       "written": "bi"
     },
     "en-bi-yo-verb-wA-9hOUV": {
@@ -19560,10 +19565,15 @@
       "etymologyNumber": "2",
       "pos": "verb",
       "provisional": false,
-      "retired": [],
-      "source": "hand",
+      "retired": [
+        [
+          "di",
+          "opaque"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "di",
-      "word": "opaque",
+      "word": "block",
       "written": "dí"
     },
     "en-di-yo-verb-PiqWCGlx": {
@@ -19615,10 +19625,15 @@
       "etymologyNumber": "3",
       "pos": "verb",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "di",
+          "change"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "di",
-      "word": "change",
+      "word": "become",
       "written": "di"
     },
     "en-di_ẹndi_lopin_sinima-yo-proverb-j8oT1xxA": {
