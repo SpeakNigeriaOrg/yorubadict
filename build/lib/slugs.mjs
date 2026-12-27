@@ -45,6 +45,7 @@ import {
   wordFromDefinition,
 } from './address.mjs';
 import { matchArrivals, snapshot } from './continuity.mjs';
+import { etymologyName } from './etymology-name.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LEDGER_PATH = path.resolve(__dirname, '../../data/url-slugs.json');
@@ -114,8 +115,7 @@ export function snapshotsFor({ records, entries, previous = {}, history = {} }) 
  * addresses collide: /yo/gbe holds fifteen words and every one has to differ.
  */
 function provisionalWord(entry, taken) {
-  const etymid = (entry.etymologyTemplates || []).find((t) => t.name === 'etymid');
-  const named = etymid ? foldWord((etymid.args || {})['2'] || '') : '';
+  const named = foldWord(etymologyName(entry) || '');
   const definition = (entry.senses || [])
     .map((sense) => (sense.glosses || [])[0])
     .find(Boolean);

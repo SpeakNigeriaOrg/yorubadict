@@ -13,6 +13,7 @@
 //      "we inferred this."
 
 import { spellingsForEntry, toneInsensitiveForm, orthographyInsensitiveForm } from './orthography.mjs';
+import { etymologyNames } from './etymology-name.mjs';
 
 // Three indexes over the same spellings, so a cross-reference written with the
 // wrong diacritics can still find the word it means.
@@ -223,9 +224,7 @@ function buildAnchorTable(entries) {
     }
   };
   for (const entry of entries) {
-    for (const tpl of entry.etymologyTemplates || []) {
-      if (tpl.name === 'etymid') add(entry, (tpl.args || {})['2']);
-    }
+    for (const name of etymologyNames(entry)) add(entry, name);
     for (const sense of entry.senses || []) {
       add(entry, Array.isArray(sense.senseid) ? sense.senseid[0] : sense.senseid);
     }

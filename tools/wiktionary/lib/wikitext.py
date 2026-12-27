@@ -93,12 +93,20 @@ def existing_etymid(content, lang_code):
     {{etymid|fi|pronoun form}} for Finnish alongside the Yoruba one, so a
     template search that ignored the language argument would read a Finnish
     name as ours.
+
+    {{ety|yo|id=thirty|...}} and {{etymon}} set the same link target through
+    their id, so a section that has one is already named: adding {{etymid}} to it
+    would make the same target twice.
     """
     for template in mwparserfromhell.parse(content).filter_templates():
-        if template.name.strip() != "etymid":
+        name = template.name.strip()
+        if name not in ("etymid", "ety", "etymon"):
             continue
-        if len(template.params) >= 2 and str(template.params[0]).strip() == lang_code:
-            return str(template.params[1]).strip()
+        if not template.has("1") or str(template.get("1").value).strip() != lang_code:
+            continue
+        key = "2" if name == "etymid" else "id"
+        if template.has(key) and str(template.get(key).value).strip():
+            return str(template.get(key).value).strip()
     return None
 
 

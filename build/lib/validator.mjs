@@ -28,6 +28,7 @@ import {
   toneInsensitiveForm,
   orthographyInsensitiveForm,
 } from './orthography.mjs';
+import { etymologyName } from './etymology-name.mjs';
 
 const EFFORT_ORDER = { easy: 0, mechanical: 1, expertise: 2, info: 3 };
 
@@ -368,9 +369,7 @@ function buildIssues(entries, byId, report, { toneLookup, orthoLookup, danglingA
   }
   for (const [page, group] of byPage) {
     if (new Set(group.map((e) => e.etymologyNumber)).size < 2) continue;
-    const hasAnchor = group.some((e) =>
-      (e.etymologyTemplates || []).some((t) => t.name === 'etymid')
-    );
+    const hasAnchor = group.some((e) => etymologyName(e));
     if (hasAnchor) continue;
     // Only worth reporting if something actually points at this page.
     const referenced = entries.some((e) =>

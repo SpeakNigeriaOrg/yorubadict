@@ -22,6 +22,7 @@
 
 import { toneInsensitiveForm } from './orthography.mjs';
 import { wordFromDefinition, FILLER } from './address.mjs';
+import { etymologyName } from './etymology-name.mjs';
 
 const MAX_REFERENCES_PER_PAGE = 60;
 const MAX_PAGES = 120;
@@ -234,9 +235,6 @@ export function buildWiktionaryTasks(entries, anchorTable) {
       .sort((a, b) => (Number(a) || 0) - (Number(b) || 0))
       .map((number) => {
         const inSection = group.filter((e) => e.etymologyNumber === number);
-        const existing = inSection
-          .flatMap((e) => e.etymologyTemplates || [])
-          .find((t) => t.name === 'etymid');
         // Every meaning the section covers, not just the first. ta's
         // etymology 6 runs "to shoot" / "to sting" / "to be spicy" / "to kick"
         // / "to pick" - a reviewer told only "to shoot" would reject a
@@ -253,7 +251,7 @@ export function buildWiktionaryTasks(entries, anchorTable) {
           entries: inSection,
           definition: firstDefinition(inSection[0]),
           definitions,
-          existingAnchor: existing ? (existing.args || {})['2'] : null,
+          existingAnchor: inSection.map(etymologyName).find(Boolean) ?? null,
         };
       });
     // What each etymology section claims as its own derived terms.
