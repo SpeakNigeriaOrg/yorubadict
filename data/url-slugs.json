@@ -38676,10 +38676,15 @@
       "etymologyNumber": "4",
       "pos": "verb",
       "provisional": false,
-      "retired": [],
-      "source": "model",
+      "retired": [
+        [
+          "lo",
+          "interest"
+        ]
+      ],
+      "source": "etymid",
       "spelling": "lo",
-      "word": "interest",
+      "word": "disheartened",
       "written": "ló"
     },
     "en-lo-yo-verb-KvMKb9e5": {
