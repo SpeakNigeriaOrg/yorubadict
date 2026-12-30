@@ -23,8 +23,7 @@ flowchart TB
   end
 
   subgraph upstream["Upstream data"]
-    kaikki["kaikki.org<br/>wiktextract JSONL"]
-    ky["kaikki-yoruba<br/>(ours) weekly Mon 06:00 UTC<br/>GitHub Release build-N"]
+    ky["kaikki-yoruba<br/>(ours) weekly Mon 06:00 UTC<br/>wiktextract, then normalize<br/>GitHub Release build-N"]
     platform["yoruba_student_dict_platform<br/>(related project)"]
   end
 
@@ -42,9 +41,7 @@ flowchart TB
   leipzig["Leipzig corpora"]
 
   editors -- "edit pages" --> wikt
-  wikt -- "dump · L16 L17 L18 L20" --> kaikki
-  kaikki -- "JSONL · L19" --> ky
-  wikt -- "Lua dialect modules · L18" --> ky
+  wikt -- "monthly dump + daily changes<br/>L16 L17 L18 L19 L20" --> ky
   ky -- "entries.json, metadata.json · L21 L22 L24" --> refresh
   ky -- "same release" --> platform
   ky -- "fetched again at deploy · L23" --> cf
@@ -70,9 +67,7 @@ flowchart TB
 | From → to | What | Contract / schedule | Lessons |
 |---|---|---|---|
 | Editors → Wiktionary | Wikitext edits | Any time. The only source of facts | [L4](lessons.md#l4) |
-| Wiktionary → kaikki.org | Page dump → wiktextract | kaikki.org's schedule, "usually at least once a week" (per kaikki-yoruba's workflow comments) | [L16](lessons.md#l16), [L17](lessons.md#l17), [L18](lessons.md#l18), [L20](lessons.md#l20) |
-| kaikki.org → kaikki-yoruba | `kaikki.org-dictionary-Yoruba.jsonl` | Fetched Mon 06:00 UTC. kaikki.org marks this URL deprecated ([integrations](integrations.md#kaikki)) | [L19](lessons.md#l19) |
-| Wiktionary → kaikki-yoruba | `Module:dialect synonyms/yo/*` (about 140 Lua pages) through the API | Same run. A failed fetch falls back to the committed snapshot; a snapshot that fails its sanity check stops the run | [L18](lessons.md#l18) |
+| Wiktionary → kaikki-yoruba | The monthly dump and daily change files → wiktextract, on Yorùbá sections only | Mon 06:00 UTC, current to noon UTC on Sunday ([integrations](integrations.md#kaikki)) | [L16](lessons.md#l16)–[L20](lessons.md#l20) |
 | kaikki-yoruba → yorubadict | Release `build-N`: `entries.json`, `metadata.json`, `dialect-synonyms.json`. yorubadict reads the first two | Fetched by redirect, not the API | [L21](lessons.md#l21), [L22](lessons.md#l22), [L24](lessons.md#l24) |
 | kaikki-yoruba → platform | The same release | The platform's own ingest | [L22](lessons.md#l22) |
 | yorubadict ↔ platform | `build/fixtures/search_agreement.json`, committed to both | By hand, when ranking changes | [L41](lessons.md#l41) |
@@ -104,7 +99,7 @@ flowchart TB
     w2["Lua dialect modules"]
   end
 
-  subgraph K["kaikki.org"]
+  subgraph K["kaikki-yoruba · extract/"]
     k1["wiktextract<br/>1 record per page×etymology×POS · L16<br/>relation lists on record OR sense · L17<br/>dialect tables flattened · L18"]
   end
 
@@ -166,10 +161,10 @@ flowchart TB
 
 | Stage | Where | Input | Output | The inference it makes | Lessons |
 |---|---|---|---|---|---|
-| Extraction | kaikki.org | Wikitext | One JSON record per *(page, etymology, POS)* | Where a relation list attaches (record or sense); flattening dialect tables | [L16](lessons.md#l16)–[L18](lessons.md#l18) |
+| Extraction | kaikki-yoruba `extract/` | Wikitext | One JSON record per *(page, etymology, POS)* | Where a relation list attaches (record or sense) | [L16](lessons.md#l16)–[L18](lessons.md#l18) |
 | Normalize | kaikki-yoruba `normalizer.mjs` | Kaikki record + table-text markers | Entry with `canonicalForm`, `forms`, relation lists at both levels, `etymologyMorphemes`; table text dropped | Canonical spelling falls back to the page title (confidence 0.5) | [L2](lessons.md#l2), [L16](lessons.md#l16)–[L19](lessons.md#l19) |
 | Morphemes | kaikki-yoruba `morphemeResolution.mjs` | `etymologyMorphemes` | Candidate `entryIds`; `usedInCompounds` | Exact-spelling candidates only, when any exist; then ordered by gloss overlap | [L8](lessons.md#l8), [L20](lessons.md#l20) |
-| Dialects | kaikki-yoruba `dialectSynonyms.mjs` | Lua modules | Structured `dialectSynonyms` | Which homograph a dialect dataset belongs to (gloss overlap) | [L18](lessons.md#l18) |
+| Dialects | kaikki-yoruba `dialectSynonyms.mjs` | Lua modules | Structured `dialectSynonyms` | The entry the page shows it on; gloss overlap only for a table no page shows | [L18](lessons.md#l18) |
 | 1 · Load | `loadEntries.mjs` | Release assets | Entries + tag + source date | — | [L23](lessons.md#l23), [L24](lessons.md#l24) |
 | 2 · Relationships | `relationships.mjs` | Spellings in lists and templates | Resolved items, reciprocals, `chosenBy`, `siblingEntryIds`, rebuilt Used in | **Most of the inference in the system** ([G1, G2, G6](data-model.md#the-gaps)) | [L1](lessons.md#l1)–[L3](lessons.md#l3), [L5](lessons.md#l5), [L8](lessons.md#l8), [L9](lessons.md#l9), [L12](lessons.md#l12)–[L15](lessons.md#l15) |
 | 3 · Addresses | `slugs.mjs`, `continuity.mjs`, `address.mjs` | Entries + ledger + last week's entries | `path` per entry; redirects; newcomers; moves | Which new id is which old entry ([G10](data-model.md#the-gaps)) | [L25](lessons.md#l25)–[L30](lessons.md#l30) |

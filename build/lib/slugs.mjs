@@ -98,6 +98,8 @@ export function snapshotsFor({ records, entries, previous = {}, history = {} }) 
     if (!live.has(id)) keep(id, record.spelling);
     // A record already moved to a new id still owes the sheet its old side.
     if (record.formerly) keep(record.formerly, record.spelling);
+    // One whose definitions left its address word behind, under the same id.
+    else if ((record.review || []).includes('meaning')) keep(id, record.spelling);
   }
   return out;
 }

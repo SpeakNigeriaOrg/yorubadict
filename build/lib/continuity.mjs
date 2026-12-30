@@ -89,6 +89,23 @@ export function wordStillFits(word, oldDefinitions, newDefinitions) {
   return fromText.some((part) => after.has(part));
 }
 
+/**
+ * Entries that kept their id while their definitions changed out from under the
+ * word in their address. kaikki-yoruba carries an entry's id through an edit, so
+ * an unchanged id no longer means unchanged definitions, and this has to be
+ * asked of every entry rather than only of the ones the matcher moved.
+ */
+export function wordsThatStoppedFitting({ entries, records, previous }) {
+  const out = [];
+  for (const entry of entries) {
+    const record = records[entry.id];
+    const old = previous[entry.id];
+    if (!record || !old || (record.review || []).length) continue;
+    if (!wordStillFits(record.word, definitionsOf(old), definitionsOf(entry))) out.push(entry.id);
+  }
+  return out;
+}
+
 function evidenceFor(old, arrival) {
   const e = [];
   if (arrival.senseIds.includes(old.id)) e.push('its old id is one of the new entry\'s senses');

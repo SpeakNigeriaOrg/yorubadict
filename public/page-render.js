@@ -113,7 +113,7 @@ export function createPageRenderer(ctx) {
 
         <h2>What we changed</h2>
         <ul>
-          <li><strong>Cleaned and reorganized.</strong> We start from Kaikki's already-cleaned extraction of Wiktionary's raw wikitext, then apply a light additional layer of our own processing. Crowdsourced data keeps changing, so we refresh from the source and rerun those checks with every release — tell us if you spot a quirk we have missed.</li>
+          <li><strong>Cleaned and reorganized.</strong> Every week we read Wiktionary's Yorùbá pages with wiktextract, the open-source software behind Kaikki, then apply a light additional layer of our own processing. Crowdsourced data keeps changing, so we refresh from the source and rerun those checks with every release — tell us if you spot a quirk we have missed.</li>
           <li><strong>Searchable.</strong> With or without tone marks, with or without underdots, in English or Yorùbá.</li>
           <li><strong>Restructured relationships.</strong> Whichever side of a relationship Wiktionary happens to document — parent or derived word — we automatically synthesize the missing reverse link, turning its inconsistent, crowdsourced etymology links into a real, two-way, navigable path through the language.</li>
         </ul>
@@ -488,7 +488,7 @@ function speakNigeriaHtml() {
         <p class="about-lede">This dictionary has no words of its own. Every entry here comes from Wiktionary, which anyone can edit — so a correction made there reaches this site, and everything else in the world built on Yorùbá Wiktionary, at the same time.</p>
 
         <h2>Why corrections go to Wiktionary, not to us</h2>
-        <p>We did not write this dictionary. We take Wiktionary's Yorùbá data (through <a href="https://kaikki.org" target="_blank" rel="noopener noreferrer">Kaikki</a>, which does the first cleanup pass) and rebuild the reading and searching around it. The words, the definitions and the etymologies are somebody else's work, contributed by people who mostly do not know each other.</p>
+        <p>We did not write this dictionary. We take Wiktionary's Yorùbá data (read with <a href="https://github.com/tatuylonen/wiktextract" target="_blank" rel="noopener noreferrer">wiktextract</a>, the open-source software behind <a href="https://kaikki.org" target="_blank" rel="noopener noreferrer">Kaikki</a>) and rebuild the reading and searching around it. The words, the definitions and the etymologies are somebody else's work, contributed by people who mostly do not know each other.</p>
         <p>So when we want to improve what you see here, we do not patch it here. We go and edit Wiktionary, and wait for the next refresh. That is not a limitation we put up with — it is the point. A fix typed into our site would help our readers. The same fix typed into Wiktionary helps every reader, every app, every researcher and every language project working from that data, most of whom we will never hear about.</p>
         <p>Yorùbá Wiktionary is not ours and it is not anybody's. It is community-driven and community-owned, and it will only ever be as good as the people who show up to it. There is a great deal of Yorùbá in it already, and a great deal missing.</p>
 

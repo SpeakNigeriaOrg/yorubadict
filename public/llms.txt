@@ -1,6 +1,6 @@
 # Sọ̀rọ̀ Sókè — The People's Yorùbá Dictionary
 
-> A free Yorùbá–English dictionary built from Wiktionary via Kaikki. Search Yorùbá
+> A free Yorùbá–English dictionary built from Wiktionary. Search Yorùbá
 > or English, in either direction, with or without tone marks and underdots.
 > Fully client-side: the dictionary is downloaded once and then runs in the browser.
 
@@ -67,7 +67,7 @@ that uncertainty rather than presenting a guess as fact.
 
 ## Source and licence
 
-Built from https://kaikki.org (wiktextract) via
+Built from Wiktionary with https://github.com/tatuylonen/wiktextract by
 https://github.com/SpeakNigeriaOrg/kaikki-yoruba. The lexical content originates
 from English Wiktionary and is licensed CC BY-SA 4.0; attribute Wiktionary and
 share adaptations alike.

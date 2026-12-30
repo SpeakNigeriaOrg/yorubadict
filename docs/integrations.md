@@ -6,9 +6,10 @@ Lessons are cited as L-numbers; see [lessons.md](lessons.md). For data shapes, s
 
 | System | Direction | What | Auth | Schedule | Owner | If it changes or fails | How we find out | Lessons |
 |---|---|---|---|---|---|---|---|---|
-| **en.wiktionary.org** (read, via Kaikki) | in | All dictionary content | — | Continuous | Wiktionary community | Content changes every week; structural changes (page splits, renamed templates) change ids and fields | Weekly sheet; quality report; [L21](lessons.md#l21) floors | [L2](lessons.md#l2), [L16](lessons.md#l16)–[L19](lessons.md#l19), [L25](lessons.md#l25) |
-| **kaikki.org** | in, to kaikki-yoruba | `kaikki.org-dictionary-Yoruba.jsonl` | None | kaikki.org's schedule; fetched Mon 06:00 UTC | kaikki.org (wiktextract) | **URL marked deprecated by kaikki.org**; schema changes in wiktextract | kaikki-yoruba's fetch step fails (or its sanity check, if an error page returns 200), so no new release; our refresh finds nothing new | [L18](lessons.md#l18)–[L20](lessons.md#l20) |
-| **Wiktionary API** (read, in kaikki-yoruba) | in | `Module:dialect synonyms/yo/*` (about 140 Lua pages) | None | Same weekly run | Wiktionary community | A failed fetch falls back to the committed snapshot. A snapshot with fewer than 100 pages, or no variety metadata, fails the run. With no snapshot at all, relation lists go unfiltered and table text returns | kaikki-yoruba's run log | [L18](lessons.md#l18) |
+| **en.wiktionary.org** (read, through its dumps) | in | All dictionary content | — | Continuous | Wiktionary community | Content changes every week; structural changes (page splits, renamed templates) change ids and fields | Weekly sheet; quality report; [L21](lessons.md#l21) floors | [L2](lessons.md#l2), [L16](lessons.md#l16)–[L19](lessons.md#l19), [L25](lessons.md#l25) |
+| **dumps.wikimedia.org** | in, to kaikki-yoruba | The monthly dump of English Wiktionary, and one file a day of everything edited since | None | Monthly and daily; fetched Mon 06:00 UTC | Wikimedia | Files renamed, late or missing | The run fails if a day is missing or the newest edit is over 4 days old, and opens an issue in kaikki-yoruba | [L18](lessons.md#l18)–[L20](lessons.md#l20) |
+| **wiktextract** | in kaikki-yoruba | The software that turns wiki markup into entries | None | Pinned; changes only when we change it | Its authors, who also run kaikki.org | A new version can move ids and relation lists | A trial run's list of changes | [L16](lessons.md#l16)–[L18](lessons.md#l18) |
+| **Wiktionary API** (read, in kaikki-yoruba) | in | The log of deleted pages | None | Same weekly run | Wiktionary community | Without it a deleted word stays until the next monthly dump | A warning on the run | — |
 | **kaikki-yoruba releases** | in | `entries.json`, `metadata.json` from `/releases/latest/download/` (the release also carries `dialect-synonyms.json`, unused here) | None (redirect, not API) | Weekly, tag `build-<run number>` | Speak Nigeria | A dropped field or relation level builds to nothing unless a floor catches it | `assertSenseRelationsArePresent`, entry floor 5,000, size budgets; issue opened | [L21](lessons.md#l21)–[L24](lessons.md#l24) |
 | **GitHub Actions** | both | `refresh.yml` (Mon 09:00 UTC), `changes.yml` (on sheet edits and merge) | `github.token` with `contents`/`issues`/`pull-requests: write` | Weekly + on PR | Speak Nigeria | Opening the PR needs "Allow GitHub Actions to create and approve pull requests". Without it the branch is pushed and the issue carries a compare link | The issue | [L27](lessons.md#l27) |
 | **Cloudflare Pages** | out | Runs `npm run build` on every push to `main`; serves `public/` at yorubadict.com | Dashboard | Every push | Speak Nigeria | The build fetches the latest release, so **a failed fetch fails the deploy** and the site stays on the previous version. Node version from `.node-version` (22) | Failed deploy in the Cloudflare dashboard | [L23](lessons.md#l23), [L24](lessons.md#l24), [L30](lessons.md#l30), [L42](lessons.md#l42) |
@@ -22,23 +23,23 @@ Lessons are cited as L-numbers; see [lessons.md](lessons.md). For data shapes, s
 ---
 
 <a id="kaikki"></a>
-## kaikki.org
+## Wikimedia's dumps, and wiktextract
 
-The first automated step in the chain, and the one we have least control over.
+Until December 2026 this step was kaikki.org's. See [ADR-14](decisions.md#adr-14).
 
-- **The URL is marked deprecated.** kaikki-yoruba fetches `https://kaikki.org/dictionary/Yoruba/kaikki.org-dictionary-Yoruba.jsonl`, which kaikki.org's index marks "DEPRECATED - will be removed in the near future" (as recorded in kaikki-yoruba's workflow comments). When it goes, kaikki-yoruba's fetch step fails, no release is published, and yorubadict's Monday refresh rebuilds the same release and commits nothing. **Nothing on this side reports that.** A stopped upstream looks like a week with no changes. Check kaikki.org's [index](https://kaikki.org/dictionary/Yoruba/index.html) and [raw data page](https://kaikki.org/dictionary/rawdata.html) for the replacement.
-- **wiktextract's choices are structural.** Where relation lists land ([L17](lessons.md#l17)), how a page is split into records ([L16](lessons.md#l16)), and how ids are formed ([L25](lessons.md#l25)) are all wiktextract's decisions. A change there would show up as a large number of renamed ids, which the 2% flood limit stops the build for.
+- **wiktextract's choices are structural.** How a page is split into records ([L16](lessons.md#l16)), where relation lists land ([L17](lessons.md#l17)), and how ids are formed ([L25](lessons.md#l25)) are its decisions. It is pinned to one commit, so they change only when we move the pin.
+- **How a bad edit is handled** is in [kaikki-yoruba's README](https://github.com/SpeakNigeriaOrg/kaikki-yoruba#reading-wiktionary).
 - **Fields it carries that we drop** are listed in [data-model.md](data-model.md#dropped-on-the-way).
 
 ## kaikki-yoruba
 
-Ours, and shared with `yoruba_student_dict_platform`. It owns parsing, normalization, morpheme extraction and resolution, and the dialect import ([L22](lessons.md#l22)). Its `entries.json` is a **contract**: every field is present even when empty, so a consumer never needs to check for a missing field.
+Ours, and shared with `yoruba_student_dict_platform`. It owns extraction, parsing, normalization, morpheme extraction and resolution, and the dialect import ([L22](lessons.md#l22)). Its `entries.json` is a **contract**: every field is present even when empty, so a consumer never needs to check for a missing field.
 
 - **Release, not repo.** Generated data is never in its git history. Each run publishes `build-<n>`. yorubadict reads `/releases/latest/download/entries.json` and takes the tag from the `/releases/latest` redirect ([L24](lessons.md#l24)).
 - **One release, two consumers.** A change here affects the platform too. Its tests, run with this repo checked out next to it, read `../yorubadict/data/dictionary-Yoruba.jsonl` as a real-corpus fixture.
 - **A feature isn't live until a release carries it.** The sense-level relations sat on an unmerged branch while this repo shipped code for them ([L21](lessons.md#l21)). When yorubadict starts depending on a new upstream field, add a floor for it.
-- **Its workflow doesn't run its tests, and nothing checks the normalized output** before publishing. It checks only the downloaded extract and the dialect snapshot ([testing.md](testing.md#kaikki-yoruba)).
-- **Its README's "open items" are out of date.** It still says yorubadict is "not yet integrated as a consumer"; it has been since July 2026.
+- **It checks its own output.** The workflow runs its tests, then compares 16 counts of content with the last release and refuses to publish if one fell by more than 3%.
+- **It opens its own issue** ("The weekly refresh stopped") when a run fails.
 
 ## Wiktionary, write side
 

@@ -6,7 +6,7 @@ To add one, append `ADR-<next number>` in the same format. To reverse one, mark 
 
 | # | Decision | Date |
 |---|---|---|
-| [1](#adr-1) | Build on Kaikki through kaikki-yoruba, not on wikitext | 2026-07 |
+| [1](#adr-1) | Build on Kaikki through kaikki-yoruba, not on wikitext. **Superseded by [14](#adr-14)** | 2026-07 |
 | [2](#adr-2) | A static site with the whole dictionary in the browser | 2026-07 |
 | [3](#adr-3) | One entry per Kaikki record; homographs stay separate | 2026-07 |
 | [4](#adr-4) | Keep everything, and show where each value came from | 2026-07 → |
@@ -19,11 +19,14 @@ To add one, append `ADR-<next number>` in the same format. To reverse one, mark 
 | [11](#adr-11) | Fetch releases by redirect, with no credential | 2026-09-09 |
 | [12](#adr-12) | Revalidate everything that isn't fingerprinted | 2026-08-03 |
 | [13](#adr-13) | Per-gloss BM25 with whole-string Yorùbá tiers first, in one shared file | 2026-08-06 |
+| [14](#adr-14) | Run wiktextract ourselves, every week | 2026-12-29 |
 
 ---
 
 <a id="adr-1"></a>
 ## ADR-1. Build on Kaikki through kaikki-yoruba, not on wikitext
+
+**Superseded by [ADR-14](#adr-14).**
 
 **Context.** Wiktionary's Yorùbá data records how words are built from other words, in more detail than any other open source we know of. Reading it means parsing wikitext, templates and Lua modules.
 
@@ -246,3 +249,24 @@ Each step outranks the ones below it and doesn't reopen what an earlier step set
 - Scoring whole-string Yorùbá matches with the rest: replaces a Yorùbá answer with an English one.
 
 **Consequences.** Every ranking change is measured over 400+ queries with `check:drift` and checked against the fixture shared with the platform ([L39](lessons.md#l39), [L41](lessons.md#l41)).
+
+<a id="adr-14"></a>
+## ADR-14. Run wiktextract ourselves, every week
+
+**Context.** kaikki.org has no schedule. Its English data stood still at the October 1, 2026 snapshot for two months. Every weekly refresh here succeeded, and nothing said that no edit was arriving.
+
+**Decision.** kaikki-yoruba downloads Wiktionary's monthly dump and the daily change files since, and runs the same software, wiktextract, on the Yorùbá sections. It runs in GitHub Actions on the same Monday schedule.
+
+**Rejected.**
+
+- Waiting for Kaikki, or for a new address for its file: the same problem, with no one to ask.
+- Fetching live pages through the API: about 5,000 pages and the templates behind them, rate-limited, against files made for bulk use.
+- Writing our own parser: still the large problem ADR-1 declined. Only the running of it moved.
+
+**Consequences.**
+
+- Edits arrive the Monday after they are made, if made before noon UTC on the Sunday.
+- We choose when wiktextract changes. Its version is pinned in kaikki-yoruba.
+- Reading the wikitext ourselves shows which entry a dialect table belongs to, which edit an entry was read from, and whether an entry that changed id is the same word. kaikki-yoruba now carries ids through an edit, so most weeks the matcher in `continuity.mjs` has nothing to do. It stays for what the stricter rule there leaves open.
+- An unchanged id no longer means unchanged definitions, so the build checks every changed entry's address word (`wordsThatStoppedFitting`).
+- If Wikimedia changes its dump files, the run fails and opens an issue in kaikki-yoruba.

@@ -42,6 +42,17 @@ for (const { from, to, meaningChanged } of automatic) {
 }
 persistAutomatic(ledger, automatic, byId);
 
-if (!dry && automatic.length) writeLedger(ledgerPath, ledger);
-console.log(`${dry ? 'would move' : 'moved'} ${automatic.length} records`);
+// Same id, but the definitions no longer hold the word in the address: the build
+// kept the old side in the history file, and the sheet asks once.
+let unfit = 0;
+for (const id of Object.keys(loadHistory())) {
+  const record = ledger.entries[id];
+  if (!record || !byId.has(id) || (record.review || []).length) continue;
+  console.log(`  ${id}: its address word "${record.word}" may no longer fit`);
+  record.review = ['meaning'];
+  unfit += 1;
+}
+
+if (!dry && (automatic.length || unfit)) writeLedger(ledgerPath, ledger);
+console.log(`${dry ? 'would move' : 'moved'} ${automatic.length} records, ${unfit} to ask about`);
 

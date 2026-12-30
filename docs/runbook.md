@@ -58,7 +58,7 @@ The issue closes itself on the next run that needs nothing.
 "No changes since last refresh" every week can be true, or it can mean upstream has stopped. Nothing on this side tells the two apart.
 
 1. Check kaikki-yoruba's **Releases**. Is the newest `build-N` recent?
-2. If not, check kaikki-yoruba's **Actions**. A failed fetch or sanity-check step usually means kaikki.org moved the JSONL file (the URL is marked deprecated). Find the replacement on [kaikki.org's Yoruba index](https://kaikki.org/dictionary/Yoruba/index.html) or [its raw data page](https://kaikki.org/dictionary/rawdata.html) and update kaikki-yoruba's workflow.
+2. If not, look for an open issue in kaikki-yoruba, "The weekly refresh stopped", and at the failed step in its **Actions**. If the health check stopped it, `changes.md` on the run's page shows what fell.
 3. If releases are recent but this repo has no commits, check this repo's Actions for skipped or disabled scheduled runs. GitHub disables schedules in repos with no activity for 60 days.
 
 <a id="deploy"></a>

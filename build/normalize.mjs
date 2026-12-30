@@ -42,6 +42,7 @@ import { buildSearchIndex } from './lib/search-index.mjs';
 import { buildBuildingBlocks, assertBuildingBlocksAreUsable } from './lib/building-blocks.mjs';
 import { buildWiktionaryTasks } from './lib/wiktionary-tasks.mjs';
 import { buildMentionedWords } from './lib/mentioned-words.mjs';
+import { snapshot, wordsThatStoppedFitting } from './lib/continuity.mjs';
 import { attachAddresses, loadLedger, loadHistory, snapshotsFor, HISTORY_PATH } from './lib/slugs.mjs';
 import { prerender } from './lib/prerender.mjs';
 import { writeRefreshSummary } from './lib/refresh-summary.mjs';
@@ -56,12 +57,13 @@ const refresh = { release: null, moves: [], newcomers: [], drifted: [], vanished
  * answered next week too), and the old side of every automatic match until a
  * person has seen it. Committed by the refresh; never read by the site.
  */
-function writeHistory({ records, entries, snapshots, moves }) {
+function writeHistory({ records, entries, snapshots, moves, unfit, previousEntries }) {
   const live = new Set(entries.map((e) => e.id));
   const wanted = new Set(moves.map((m) => m.from));
   for (const [id, record] of Object.entries(records)) {
     if (!live.has(id)) wanted.add(id);
     if (record.formerly && (record.review || []).length) wanted.add(record.formerly);
+    else if ((record.review || []).includes('meaning')) wanted.add(id);
   }
   const previous = loadHistory();
   const kept = {};
@@ -69,6 +71,8 @@ function writeHistory({ records, entries, snapshots, moves }) {
     const shot = snapshots[id] || previous[id];
     if (shot) kept[id] = shot;
   }
+  // A live entry in this file is how rekey.mjs knows to ask about its address.
+  for (const id of unfit) kept[id] = snapshot(previousEntries[id], records[id].spelling);
   writeFileSync(
     HISTORY_PATH,
     JSON.stringify(
@@ -284,7 +288,9 @@ async function main() {
     { snapshots }
   );
   Object.assign(refresh, { moves, newcomers, drifted, vanished });
-  writeHistory({ records: ledgerRecords, entries: linkedEntries, snapshots, moves });
+  const unfit = wordsThatStoppedFitting({ entries: linkedEntries, records: ledgerRecords, previous: previousEntries });
+  writeHistory({ records: ledgerRecords, entries: linkedEntries, snapshots, moves, unfit, previousEntries });
+  if (unfit.length) console.log(`      ${unfit.length} addresses no longer match their definitions: ${unfit.slice(0, 10).join(', ')}`);
   if (drifted.length) {
     console.log(`      ${drifted.length} spellings changed upstream, served at the old address until confirmed:`);
     for (const d of drifted.slice(0, 10)) console.log(`        /${d.from}/${d.word}  ->  /${d.to}/`);

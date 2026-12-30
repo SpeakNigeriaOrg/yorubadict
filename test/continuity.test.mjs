@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { matchArrivals, meaningOverlap, wordStillFits } from '../build/lib/continuity.mjs';
+import { matchArrivals, meaningOverlap, wordStillFits, wordsThatStoppedFitting } from '../build/lib/continuity.mjs';
 
 const entry = (id, written, pos, definitions, senseIds = [id]) => ({
   id,
@@ -80,6 +80,17 @@ test('an address word that left the definitions is flagged, not silently kept', 
   );
   assert.equal(wordStillFits('musket', ['musket, rifle'], ['musket, rifle, Dane gun']), true);
   assert.equal(wordStillFits('him-high', ['him, her, it'], ['him, her, it']), true);
+});
+
+test('the same check runs on an entry that kept its id', () => {
+  const id = 'en-Oku-yo-name-iQbydk-o';
+  const old = { [id]: entry(id, 'Okù', 'name', ['Contextually, the word may imply ancestors']) };
+  const now = [entry(id, 'Okù', 'name', ['Ancestors, in relation to worship'])];
+  const records = { [id]: { spelling: 'oku', word: 'contextually' } };
+  assert.deepEqual(wordsThatStoppedFitting({ entries: now, records, previous: old }), [id]);
+  assert.deepEqual(wordsThatStoppedFitting({ entries: Object.values(old), records, previous: old }), []);
+  records[id].review = ['meaning'];
+  assert.deepEqual(wordsThatStoppedFitting({ entries: now, records, previous: old }), [], 'asked once');
 });
 
 test('adding to a definition still reads as the same meaning', () => {

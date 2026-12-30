@@ -28,9 +28,9 @@ hand. Most dictionaries also make you
 pick a direction — Yorùbá-to-English or English-to-Yorùbá — instead of
 letting you search both at once.
 
-Sọ̀rọ̀ Sókè starts from the same underlying data (via [Kaikki](https://kaikki.org),
-which does its own cleanup pass on Wiktionary's raw wikitext) and fixes the
-rest:
+Sọ̀rọ̀ Sókè starts from the same underlying data (read with
+[wiktextract](https://github.com/tatuylonen/wiktextract), the software behind
+[Kaikki](https://kaikki.org)) and fixes the rest:
 
 - **Search it the way you'd write it.** With or without tone marks, with or
   without underdots — every spelling of a Yorùbá word finds the same entry.
@@ -1163,8 +1163,7 @@ week, and only zero means something is broken.
 ## Staying fresh: this build is not automated (kaikki-yoruba's is)
 
 There is no scheduled job in *this* repo pulling new data - but there is one
-in kaikki-yoruba, which fetches a current Kaikki extract and republishes a
-new release weekly. Refreshing here is a two-step process:
+in kaikki-yoruba, which reads Wiktionary and publishes a new release weekly. Refreshing here is a two-step process:
 
 1. Wait for (or manually trigger) kaikki-yoruba's own scheduled refresh.
 2. `npm run build` (fetches its latest release automatically), then commit

@@ -1,6 +1,6 @@
 # The weekly refresh
 
-What happens every Monday, in order, across four systems, and where a person is involved. For what to *do* when something goes wrong, see [runbook.md](runbook.md). For the address decisions on the sheet, see [entry-identity.md](entry-identity.md).
+What happens every Monday, in order, across three systems, and where a person is involved. For what to *do* when something goes wrong, see [runbook.md](runbook.md). For the address decisions on the sheet, see [entry-identity.md](entry-identity.md).
 
 Times are UTC. The two workflows are `.github/workflows/refresh.yml` here and `.github/workflows/refresh.yml` in kaikki-yoruba.
 
@@ -8,7 +8,6 @@ Times are UTC. The two workflows are `.github/workflows/refresh.yml` here and `.
 sequenceDiagram
   autonumber
   participant W as Wiktionary
-  participant K as kaikki.org
   participant KY as kaikki-yoruba<br/>(Actions, Mon 06:00)
   participant R as yorubadict refresh.yml<br/>(Actions, Mon 09:00)
   participant G as GitHub<br/>(repo, PR, issue)
@@ -16,13 +15,11 @@ sequenceDiagram
   participant C as changes.yml
   participant CF as Cloudflare Pages
 
-  Note over W,K: editors change pages all week
-  K->>K: re-extract Wiktionary (own schedule)
-  KY->>K: GET kaikki.org-dictionary-Yoruba.jsonl
-  KY->>KY: sanity-check size, lines, first record
-  KY->>W: GET Module:dialect synonyms/yo/* (failure falls back to snapshot)
-  KY->>KY: sanity-check the dialect snapshot
-  KY->>KY: normalize, drop table text, morphemes, usedInCompounds, dialects
+  Note over W: editors change pages all week
+  KY->>W: GET monthly dump + daily change files (to noon Sunday)
+  KY->>KY: read every Yorùbá section with wiktextract<br/>(suspicious or unreadable pages: last good version)
+  KY->>KY: normalize, morphemes, usedInCompounds, dialects
+  KY->>KY: carry ids forward from the last release<br/>16 content counts against the last release
   KY->>G: publish Release build-N (entries.json, metadata.json, dialect-synonyms.json)
 
   R->>G: GET /releases/latest/download/entries.json (redirect, not API · L24)
@@ -56,8 +53,7 @@ sequenceDiagram
 
 | Step | What can go wrong | What happens | Lessons |
 |---|---|---|---|
-| kaikki.org fetch | URL withdrawn (it's marked deprecated), or an error page | kaikki-yoruba's fetch step (or sanity check) fails and **no release is published**. Our refresh rebuilds the old release, finds nothing changed, and commits nothing. **No alert on this side** | [integrations](integrations.md#kaikki) |
-| Dialect fetch | Wiktionary API error | Falls back to kaikki-yoruba's committed snapshot. A snapshot that fails its sanity check stops the run; with no snapshot, table text passes through | [L18](lessons.md#l18) |
+| Reading Wiktionary | A dump file missing or late, a template broken everywhere, an extraction failure | kaikki-yoruba's run stops, **no release is published**, and an issue opens there. Our refresh rebuilds the old release, finds nothing changed, and commits nothing | [integrations](integrations.md#kaikki) |
 | Release fetch | GitHub error | A 5xx gets up to three attempts in all (5 s and 10 s apart); any other error fails at once. Then the job fails and the issue opens | [L24](lessons.md#l24) |
 | Relationships | An upstream field disappears | Floors fail the build (`assertSenseRelationsArePresent`) instead of shipping empty features | [L21](lessons.md#l21) |
 | Addresses | New words, renames, removals, respellings | Served safely and listed. The build stops only on a flood or a ledger contradiction | [L25](lessons.md#l25)–[L27](lessons.md#l27) |

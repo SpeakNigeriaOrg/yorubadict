@@ -66,7 +66,7 @@ export function collectItems({ records, entries, spellingOf, snapshots }) {
     }
     const review = record.review || [];
     if (review.includes('meaning')) {
-      items.push({ kind: 'meaning', id, spelling: record.spelling, record, before: snapshots[record.formerly], after });
+      items.push({ kind: 'meaning', id, spelling: record.spelling, record, before: snapshots[record.formerly || id], after });
     } else if (review.includes('rekeyed')) {
       items.push({ kind: 'matched', id, spelling: record.spelling, record, before: snapshots[record.formerly], after });
     }
