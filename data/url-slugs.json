@@ -5061,6 +5061,17 @@
       "word": "mars",
       "written": "Máàsì"
     },
+    "en-Maasi-yo-name-U2Y9bRbG": {
+      "approved": true,
+      "etymologyNumber": "2",
+      "pos": "name",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "maasi",
+      "word": "marx",
+      "written": "Máàsì"
+    },
     "en-Madagasika-yo-name-pRBRmVVH": {
       "approved": false,
       "etymologyNumber": null,
@@ -13985,13 +13996,9 @@
     "en-amọkoko-yo-noun-uBJ-JUMd": {
       "approved": false,
       "etymologyNumber": null,
-      "formerly": "en-amọkoko-yo-name-uBJ-JUMd",
       "pos": "noun",
       "provisional": false,
       "retired": [],
-      "review": [
-        "rekeyed"
-      ],
       "source": "model",
       "spelling": "amokoko",
       "word": "potter",
@@ -27874,6 +27881,17 @@
       "word": "shawl",
       "written": "ìboorùn"
     },
+    "en-ibori-yo-noun-MTIf3H2n": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "ibori",
+      "word": "scarf",
+      "written": "ìborí"
+    },
     "en-iborun-yo-noun-LTvJSiAj": {
       "approved": false,
       "etymologyNumber": null,
@@ -28731,6 +28749,17 @@
       "spelling": "ifohunpeniyan",
       "word": "personification",
       "written": "ìfohunpènìyàn"
+    },
+    "en-ifoju-maasi-wo-yo-noun-T8uduM16": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "ifoju-maasi-wo",
+      "word": "marxism",
+      "written": "ìfojú-máàsì-wò"
     },
     "en-iforiti-yo-noun-SQyj7VgR": {
       "approved": false,
@@ -42780,13 +42809,9 @@
     "en-ogiri-yo-noun-byuJNZoH": {
       "approved": false,
       "etymologyNumber": null,
-      "formerly": "en-ogiri-yo-noun-067aaq9A",
       "pos": "noun",
       "provisional": false,
       "retired": [],
-      "review": [
-        "rekeyed"
-      ],
       "source": "model",
       "spelling": "ogiri",
       "word": "fermented-egusi",
@@ -64475,13 +64500,9 @@
     "en-ọ--yo-prefix-yo:agent_prefix": {
       "approved": true,
       "etymologyNumber": null,
-      "formerly": "en-ọ--yo-prefix-bHK9za7b",
       "pos": "prefix",
       "provisional": false,
       "retired": [],
-      "review": [
-        "rekeyed"
-      ],
       "source": "hand",
       "spelling": "o",
       "word": "form-nouns-from",
