@@ -6,8 +6,7 @@
 
 ```mermaid
 flowchart LR
-  W["Wiktionary<br/>volunteers write entries"] --> K["Kaikki<br/>converts Wiktionary to JSON"]
-  K --> KY["kaikki-yoruba<br/>our repo: normalizes the Yorùbá records,<br/>weekly release"]
+  W["Wiktionary<br/>volunteers write entries"] --> KY["kaikki-yoruba<br/>our repo: reads the Yorùbá pages,<br/>weekly release"]
   KY --> YD["yorubadict<br/>this repo: links words,<br/>builds the site"]
   YD --> R(["Readers at yorubadict.com"])
   YD -. "gaps listed on /contribute" .-> W

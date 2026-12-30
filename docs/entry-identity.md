@@ -16,6 +16,8 @@ The rules come from [L16](lessons.md#l16) and [L25](lessons.md#l25)–[L30](less
 
 The id is usually `en-<page title>-yo-<pos>-<8-character hash>`, or ends `-yo:<name>` when the first sense has a `{{senseid}}`. The hash tail (`GyIdbR6y`) usually survives a page move or a POS correction, and the whole id survives as a *sense* id when senses are added or removed below it. The matcher uses both facts as evidence.
 
+Since December 30, 2026 kaikki-yoruba gives an entry back its old id when an edit changed only one thing about it ([ADR-14](decisions.md#adr-14)), so most of these edits no longer reach this repo as a new id. What follows is for the rest.
+
 **No more stable id is available.** An id built from the etymology number changes on every renumbering. One built from the spelling can't tell `kọ` "write" from `kọ` "stub". So identity across weeks is *decided*, from evidence, on every build ([G10](data-model.md#the-gaps)).
 
 Real cases:

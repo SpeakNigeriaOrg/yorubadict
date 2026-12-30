@@ -88,8 +88,8 @@ The word `àkọtọ́` ("orthography") has this etymology:
 
 A Wiktionary edit reaches the site through three systems, about a week later:
 
-1. **Kaikki** (kaikki.org) runs a program called wiktextract over Wiktionary and publishes one JSON record per *page × etymology section × part of speech*. Page `kọ` becomes seven records.
-2. **kaikki-yoruba** (our repo) downloads the Yorùbá records every Monday, converts them to one consistent shape, extracts each word's parts, and publishes a release.
+1. **kaikki-yoruba** (our repo) downloads Wiktionary every Monday and runs a program called wiktextract over it, which gives one JSON record per *page × etymology section × part of speech*. Page `kọ` becomes seven records.
+2. It converts them to one consistent shape, extracts each word's parts, and publishes a release.
 3. **yorubadict** (this repo) downloads that release, decides which entry and which meaning each reference points at, gives each word a permanent web address, and builds the site.
 
 [context-and-data-flow.md](context-and-data-flow.md) draws this. [data-model.md](data-model.md) follows `àkọtọ́` through all four layers, field by field.

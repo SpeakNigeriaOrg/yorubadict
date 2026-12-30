@@ -3,7 +3,7 @@
 The dictionary depends on two repos, and they are tested very differently.
 
 - **yorubadict** has 126 tests and a set of build floors. Coverage is highest in the areas that failed most recently: addresses, continuity and prerendering. The anchor logic, the Contribute queue and the Python code that writes to Wiktionary have no tests. The suite runs only in the Monday refresh, never on a push or a pull request.
-- **kaikki-yoruba** has 52 fast unit tests, and nothing runs them. Its weekly workflow checks the file it downloads, then publishes whatever the normalizer produces. The first check on its output is yorubadict's build floors, which run after the release is already published to both consumers.
+- **kaikki-yoruba** has 61 JavaScript and 15 Python unit tests, run at the start of every weekly run. Before publishing, it compares 16 counts of content with the last release and stops if one falls by more than 3%.
 
 yorubadict was measured 2026-10-17 on `docs/architecture` (build-20 data); kaikki-yoruba on 2026-10-18 at `6b670c1`. Lessons are cited as L-numbers; see [lessons.md](lessons.md).
 
@@ -13,13 +13,13 @@ yorubadict was measured 2026-10-17 on `docs/architecture` (build-20 data); kaikk
 
 | | yorubadict | kaikki-yoruba |
 |---|---|---|
-| Unit tests | 126 in 12 files (117 pass, 9 skip without `python3`) | 52 in 5 files, all pass |
+| Unit tests | 131 (some skip without `python3`) | 61 in JavaScript, 15 in Python |
 | Run time | 53 s, almost all one file | Under 1 s of test time |
 | Run on push or PR | No | No |
-| Run before data ships | Yes: `npm test`, `check:search` and `check.py` gate the Monday data commit | No: the release workflow never runs `npm test` |
-| Checks on its own output | Floors and size budgets in every build, including Cloudflare's | None. Only the downloaded extract and the dialect snapshot are checked |
+| Run before data ships | Yes: `npm test`, `check:search` and `check.py` gate the Monday data commit | Yes: they are the first step of the release workflow |
+| Checks on its own output | Floors and size budgets in every build, including Cloudflare's | 16 content counts against the last release; the age of the newest edit |
 | Real-data tests | Read the committed `public/data` (current) | Read a July 2026 snapshot in the yorubadict checkout next to it; pass without checking anything when it's absent |
-| Who is told about a failure | The "Dictionary refresh needs you" issue | Nobody; a failed run publishes no release, and yorubadict sees no change ([integrations.md](integrations.md#kaikki)) |
+| Who is told about a failure | The "Dictionary refresh needs you" issue | An issue in kaikki-yoruba, "The weekly refresh stopped" |
 
 ---
 
@@ -113,18 +113,17 @@ Modules with no test file: `wiktionary-tasks.mjs`, `search-index.mjs` and `engli
 
 The weekly workflow (`.github/workflows/refresh.yml`, Monday 06:00 UTC) runs these steps in order:
 
-| Step | Checks |
+| Step | Stops the run when |
 |---|---|
-| Fetch the Kaikki extract | — |
-| Sanity-check the extract | At least 5,000,000 bytes and 3,000 lines; the first record has `word` and `lang_code` |
-| Refresh the dialect snapshot | — (`continue-on-error`; falls back to the committed snapshot) |
-| Sanity-check the dialect snapshot | At least 100 data pages; the metadata module has `export.varieties` |
-| Normalize | No assertions. Warnings are printed to the log |
+| Run the tests | One fails |
+| Get the last release | It can't be downloaded (ids are carried forward from it) |
+| Download Wiktionary's dump and daily changes | A day's file is missing or unfinished |
+| Load the pages that matter | The newest edit is more than 4 days old |
+| Read every Yoruba section | More than 1% of pages can't be read. Fewer: last week's entries are used for those |
+| Normalize, carry ids forward, compare | A count of content fell by more than 3%, two entries share an id, or the dialect data is short |
 | Publish the release | — |
 
-`npm test` is not a step. Nothing checks the normalized output: an empty relation level, a renamed field or a broken morpheme extraction is published as `build-N` and fetched by both consumers. In yorubadict it is caught only if a floor covers it (L21), and by then the release is the latest one, which Cloudflare also deploys from.
-
-The workflow has no other trigger than the schedule and a manual run, so a change merged to kaikki-yoruba's `main` is not tested or built until the next Monday.
+The workflow has no other trigger than the schedule and a manual run, so after a change, start it by hand with **publish** off and read its list of changes.
 
 ### Gaps
 

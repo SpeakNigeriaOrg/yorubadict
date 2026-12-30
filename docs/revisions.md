@@ -17,11 +17,8 @@ Lessons are cited as L-numbers ([lessons.md](lessons.md)); tests as in [testing.
 |---|---|---|---|
 | 1 | **Deal with the size budget before it fails a refresh.** Raise `MAX_BROTLI_KB` with a written reason, or trim (`usedInCompounds`/`possiblyUsedIn` repeat `text` and `provenance` on every row). Warn at 90% | At 98%; a few weeks of upstream growth could fail the build (L21) | Small |
 | 2 | **Run `npm test` and `check:search` on every push and PR** | Code ships on push and is first tested the next Monday, against new data | 20-line workflow |
-| 3 | **Gate kaikki-yoruba's release on its 52 tests and on checks of its output** (entry count, every field present, sense relations non-empty) | Both consumers trust the release. Its workflow checks the downloaded file but never runs the tests or checks what the normalizer produced | One step and a short script |
 | 34 | **Make kaikki-yoruba's corpus tests report a skip, and give them a fixture the repo owns** | Four tests read a July 2026 snapshot from the yorubadict checkout next to it. Without it, three return early and count as passes | Small |
 | 4 | **Deploy from the release the repo was last refreshed with, not "latest".** Commit the tag (e.g. in `version.json`); fetch `/releases/download/<tag>/` | Cloudflare can build from data the ledger and tests never saw (ADR-9, L23); deploys become reproducible | Small |
-| 5 | **Staleness alarm**: open the issue when the release tag hasn't changed in two refreshes | A stopped upstream looks like a quiet week | Small |
-| 6 | **Find the kaikki.org replacement URL now** | The current one is marked deprecated | Research |
 
 ### Close known holes
 
@@ -60,7 +57,6 @@ Lessons are cited as L-numbers ([lessons.md](lessons.md)); tests as in [testing.
 | 25 | **Make `normalize.mjs`'s stage labels match what runs** | Addresses attach under "[3/5] Building validation report", and CI logs are what people read | Trivial |
 | 26 | **Share orthography the way ranking is shared**: a classic script loaded by browser and Node | Removes the deliberate copy in `app.js` and its "change both" rule (L12, L41) | Small |
 | 27 | **Trim the 1,350-line README** to product and quick start, pointing into `docs/` | Most of its implementation sections now exist here, organized | Small |
-| 28 | **Fix kaikki-yoruba's stale README "open items"** | It still says yorubadict isn't integrated | Trivial |
 | 30 | **Rename or fix `resolvedByAnchorToday`** in `wiktionary-tasks.mjs` (line 531) | It reports the number of keys in the anchor table, not the number of references an anchor resolved | Trivial |
 | 32 | **Correct the throttle description** in `tools/wiktionary/README.md` (line 245: `put_throttle = 60`, "a minute between saves") and in the comment above the setting in `user-config.py.example` ("Sixty seconds between saves") | The setting itself is 40. The docs here say 40 | Trivial |
 | 33 | **Share `_fold_word`** | The word fold is copied in `propose.py`, `review.py` and `seed.py`, separately from `address.mjs` (L28) | Small |

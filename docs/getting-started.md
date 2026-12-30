@@ -9,8 +9,8 @@ A first day: read the [Primer](primer.md) and the [Product tour](product-tour.md
 | **Speak Nigeria** | The nonprofit behind the dictionary. It also runs paid Yorùbá courses and free games at games.speaknigeria.org | Us |
 | **yorubadict** (this repo) | The site at yorubadict.com, named *Sọ̀rọ̀ Sókè, The People's Yorùbá Dictionary* | Us |
 | **Wiktionary** | The volunteer-written dictionary every entry comes from. We hold no words of our own | The Wiktionary community |
-| **Kaikki** (kaikki.org) | Converts Wiktionary to JSON, regularly | An independent project |
-| **kaikki-yoruba** | Our repo that takes Kaikki's Yorùbá records, normalizes them, and publishes a weekly release | Us |
+| **wiktextract** | The program that turns Wiktionary pages into JSON | An independent project, the software behind kaikki.org |
+| **kaikki-yoruba** | Our repo that runs wiktextract over Wiktionary's Yorùbá pages, normalizes the records, and publishes a weekly release | Us |
 | **yoruba_student_dict_platform** | A related project that uses the same release to build a student dictionary. It shares a search test fixture with this repo | Us |
 | **Cloudflare Pages** | Builds and hosts yorubadict.com on every push to `main` | Hosting provider |
 
