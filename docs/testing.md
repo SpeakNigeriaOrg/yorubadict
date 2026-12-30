@@ -94,7 +94,7 @@ Modules with no test file: `wiktionary-tasks.mjs`, `search-index.mjs` and `engli
 
 ### What exists
 
-`npm test` (`node --test`) found **52 tests in 5 files, all passing, in about 0.4 s.**
+`npm test` (`node --test`) ran 52 tests in 5 files on that date; there are 61 now, with 15 more in Python for `extract/`.
 
 | Suite | Tests | Data | Guards | Lessons |
 |---|---|---|---|---|
@@ -143,8 +143,6 @@ Ranked by the cost of the regression each would catch, cheapest first within a r
 | # | Repo | Add | Catches | Effort |
 |---|---|---|---|---|
 | 1 | yorubadict | **A workflow running `npm test` and `check:search` on every push and PR**, against the committed `public/data` | Code regressions on the day they're made, not the next Monday | A 20-line workflow |
-| 2 | kaikki-yoruba | **Run `npm test` before "Normalize", and add a push/PR workflow that runs it** | A broken normalizer published to both consumers at once | One step, and one short workflow |
-| 3 | kaikki-yoruba | **Check the normalized output before "Publish"**: entry count above a floor, every field present, sense-level relation lists non-empty in total, morphemes extracted. The same floors yorubadict already asserts, moved to where the data is made | Bad output stopped before it becomes the latest release | A short script |
 | 4 | kaikki-yoruba | **Make the corpus tests honest**: mark them `skip` when the file is absent, and read a fixture this repo owns (or the extract the workflow just fetched) instead of a sibling repo's July snapshot | 52 reported passes when 4 checked nothing; assertions about data nobody serves | Small |
 | 5 | yorubadict | **Anchor cases in `relationships.test.mjs`**: an `{{etymid}}` + `idN` pair; one anchor over a verb and a preposition (`de` / `Kọlade`); an anchor on page `odo` named from `odò`; a dangling pointer (`agbẹjọro`) | L3, L4: the only exact answer in the system | Fixtures like the existing 16 |
 | 6 | yorubadict | **`wiktionary-tasks.test.mjs`** with each recorded failure as a case: `Mọgbà` "I" vs "alternative"; `dàgbà` "to become" vs "to become opaque"; `pakà` "to thresh" as a non-first alternative; `ayékòótọ́` → tier S; `ìbọ̀sẹ̀` → tier D; `ológun` → tier X; `kọ́` references reaching page `kọ` | L2, L6, L7, L10, and the tier readers are told to trust | One file of small cases |
