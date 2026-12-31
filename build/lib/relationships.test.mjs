@@ -309,3 +309,56 @@ test('a morpheme settled by a back-link is attributed, not left in the hedge lis
   assert.deepEqual(other.possiblyUsedIn, [], 'the letter stops claiming it at all');
   assert.deepEqual(other.usedInCompounds, []);
 });
+
+/** A compound whose one part is pointed at a named etymology. */
+function pointingAt(id, spelling, form, name, entryIds) {
+  const e = entry(id, spelling, ['a compound'], { pos: 'name' });
+  e.etymologyTemplates = [{ name: 'com', args: { 1: 'yo', 2: form, id1: name } }];
+  e.etymologyMorphemes = [{ ...morpheme(form, entryIds), analysisTemplate: 'com', resolved: entryIds.length > 0 }];
+  return e;
+}
+const etymid = (name) => [{ name: 'etymid', args: { 1: 'yo', 2: name } }];
+
+test('a name is followed to its page when the compound writes another tone', () => {
+  const become = { ...entry('di-become', 'di', ['to become']), etymologyTemplates: etymid('become') };
+  const coagulate = { ...entry('di-coagulate', 'dì', ['to coagulate']), headword: 'di', etymologyTemplates: etymid('coagulate') };
+  // One wrong candidate, and none at all: both used to ignore the name.
+  const diran = pointingAt('diran', 'Dìran', 'dì', 'become', ['di-coagulate']);
+  const other = pointingAt('other', 'Odi', 'dí', 'become', []);
+
+  const prefixed = pointingAt('prefixed', 'Àdi', 'à-', 'nominal', []);
+  const prefix = { ...entry('a-prefix', 'á-', ['a prefix'], { pos: 'prefix' }), headword: 'a-', etymologyTemplates: etymid('nominal') };
+
+  const { entries, danglingAnchors, otherToneAnchors } =
+    synthesizeRelationships([become, coagulate, prefix, diran, other, prefixed]);
+  const get = (id) => entries.find((e) => e.id === id);
+  for (const id of ['diran', 'other']) {
+    const m = get(id).etymologyMorphemes[0];
+    assert.equal(m.chosenEntryId, 'di-become', id);
+    assert.equal(m.chosenBy, 'anchor', id);
+    assert.deepEqual(m.entryIds, ['di-become'], id);
+  }
+  assert.deepEqual(get('di-become').usedInCompounds.map((c) => c.entryId), ['diran', 'other']);
+  assert.deepEqual(get('di-coagulate').usedInCompounds, []);
+  assert.deepEqual(danglingAnchors, []);
+  assert.deepEqual(
+    otherToneAnchors.map((d) => [d.entryId, d.form, d.written]),
+    [['diran', 'dì', ['di']], ['other', 'dí', ['di']]],
+    'followed, and still noted'
+  );
+  assert.deepEqual(get('prefixed').etymologyMorphemes[0].entryIds, [], 'a prefix does not become a link');
+});
+
+test('a name on the word as written wins over the same name elsewhere on the page', () => {
+  const high = { ...entry('ti-high', 'tí', ['to push']), headword: 'ti', etymologyTemplates: etymid('push') };
+  const low = { ...entry('ti-low', 'tì', ['to push']), headword: 'ti', etymologyTemplates: etymid('push') };
+  const { entries } = synthesizeRelationships([high, low, pointingAt('c', 'Atì', 'tì', 'push', ['ti-low'])]);
+  assert.equal(entries.find((e) => e.id === 'c').etymologyMorphemes[0].chosenEntryId, 'ti-low');
+});
+
+test('a name the page does not have is still reported, and the guess is left as it was', () => {
+  const coagulate = { ...entry('di-coagulate', 'dì', ['to coagulate']), headword: 'di', etymologyTemplates: etymid('coagulate') };
+  const { entries, danglingAnchors } = synthesizeRelationships([coagulate, pointingAt('adio', 'Àdìó', 'dì', 'bind', ['di-coagulate'])]);
+  assert.deepEqual(danglingAnchors.map((d) => [d.form, d.anchor]), [['dì', 'bind']]);
+  assert.deepEqual(entries.find((e) => e.id === 'adio').etymologyMorphemes[0].entryIds, ['di-coagulate']);
+});

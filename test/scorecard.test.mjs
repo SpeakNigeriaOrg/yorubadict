@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  doubtfulAddresses, duplicateEntries, recordScore, renderScorecard, scoreOf, unfoundNames,
+  doubtfulAddresses, duplicateEntries, recordScore, renderScorecard, scoreOf,
 } from '../build/lib/scorecard.mjs';
 
 const word = (id, headword, value, gloss, extra = {}) => ({
@@ -34,17 +34,6 @@ test('the same word entered twice is found, and a homograph is not', () => {
   assert.equal(duplicateEntries([word('a', 'kan', 'kán', 'x'), word('b', 'kan', 'kàn', 'x')]).length, 0);
 });
 
-test('a name under other tone marks is told apart from one the page lacks', () => {
-  const entries = [word('a', 'di', 'di', 'to become', named('become')), word('b', 'mọ', 'mọ̀', 'to know', named('know'))];
-  const { missing, otherTone } = unfoundNames(entries, [
-    { page: 'Diran', form: 'dì', anchor: 'become' },
-    { page: 'ilumoye', form: 'mọ', anchor: 'know' },
-    { page: 'atawe', form: 'a', anchor: 'agent prefix' },
-  ]);
-  assert.deepEqual(otherTone.map((d) => d.page), ['Diran', 'ilumoye']);
-  assert.deepEqual(missing.map((d) => d.page), ['atawe']);
-});
-
 test('an address cut short, numbered or empty is flagged, and a whole phrase is not', () => {
   const cases = [
     ['/yo/ru-poo/carry-a-chamber', 'to carry a chamber pot'],
@@ -60,10 +49,19 @@ test('an address cut short, numbered or empty is flagged, and a whole phrase is 
 
 test('the summary shows the change since the last release, and says so when nothing is wrong', () => {
   const score = { entries: 10, namedEtymologies: 4, linksSettledByName: 3, linksGuessed: 5, dataFileKb: 9 };
-  const none = { duplicates: [], names: { missing: [], otherTone: [] }, addresses: [] };
+  const none = { duplicates: [], missingNames: [], otherTones: [], addresses: [] };
   const text = renderScorecard({ score, previous: { ...score, release: 'build-1', entries: 8, linksGuessed: 9 }, ...none }).join('\n');
   assert.match(text, /\| Entries \| 8 \| 10 \| \+2 \|/);
   assert.match(text, /still guessed \| 9 \| 5 \| -4 \|/);
   assert.match(text, /Nothing found\./);
   assert.match(renderScorecard({ score, previous: null, ...none }).join('\n'), /\| Entries \| 10 \|/);
+});
+
+test('a tone that differs from the named word is listed with both spellings', () => {
+  const score = { entries: 1, namedEtymologies: 1, linksSettledByName: 1, linksGuessed: 0, dataFileKb: 1 };
+  const text = renderScorecard({
+    score, previous: null, duplicates: [], missingNames: [], addresses: [],
+    otherTones: [{ page: 'Fagunwa', form: 'gún', anchor: 'climb', written: ['gùn'] }],
+  }).join('\n');
+  assert.match(text, /Fagunwa: gún, but “climb” is gùn/);
 });

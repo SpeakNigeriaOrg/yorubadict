@@ -48,7 +48,7 @@ import { prerender } from './lib/prerender.mjs';
 import { writeRefreshSummary } from './lib/refresh-summary.mjs';
 import {
   doubtfulAddresses, duplicateEntries, loadScores, recordScore,
-  renderScorecard, saveScores, scoreOf, unfoundNames,
+  renderScorecard, saveScores, scoreOf,
 } from './lib/scorecard.mjs';
 
 // Filled in as the build learns it, so a pause can still say which release it
@@ -292,7 +292,7 @@ async function main() {
   if (kaikkiReleaseTag) refresh.release = `${kaikkiReleaseTag} (sourced ${kaikkiSourceDate})`;
 
   console.log('[2/5] Synthesizing relationship graph ...');
-  const { entries: linkedEntries, unresolved, dialect, anchorTable, danglingAnchors } =
+  const { entries: linkedEntries, unresolved, dialect, anchorTable, danglingAnchors, otherToneAnchors } =
     synthesizeRelationships(entries);
   console.log(
     `      dialect data on ${dialect.entriesWithData} entries: ${dialect.terms} terms ` +
@@ -468,7 +468,8 @@ async function main() {
     score,
     previous: kaikkiReleaseTag ? previous : null,
     duplicates: duplicateEntries(linkedEntries),
-    names: unfoundNames(linkedEntries, danglingAnchors),
+    missingNames: danglingAnchors,
+    otherTones: otherToneAnchors,
     addresses: doubtfulAddresses(newcomers, new Map(linkedEntries.map((e) => [e.id, e]))),
     sizeWarning,
   });

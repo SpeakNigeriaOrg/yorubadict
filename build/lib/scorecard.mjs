@@ -55,11 +55,6 @@ export const saveScores = (file, records) =>
   // One release a line, so a week's change is a one-line diff.
   writeFileSync(file, `[\n${records.map((r) => `  ${JSON.stringify(r)}`).join(',\n')}\n]\n`);
 
-// Wiktionary's page for a Yoruba word is its spelling without tone marks. The
-// dots of ẹ, ọ and ṣ are letters and stay.
-const pageOf = (form) =>
-  String(form || '').normalize('NFD').replace(/[\u0300\u0301\u0304]/g, '').normalize('NFC');
-
 /** Same page, same word, same part of speech, same definitions: one word entered twice. */
 export function duplicateEntries(entries) {
   const groups = new Map();
@@ -70,23 +65,6 @@ export function duplicateEntries(entries) {
     groups.set(key, [...(groups.get(key) || []), e]);
   }
   return [...groups.values()].filter((g) => g.length > 1);
-}
-
-/**
- * Compounds pointing at an etymology name that was not found, in two kinds. A
- * name missing from the page is a slip on Wiktionary. A name that is there, on
- * a word with different tone marks, works for Wiktionary's readers and is
- * missed only here, because the lookup compares the marks.
- */
-export function unfoundNames(entries, danglingAnchors) {
-  const onPage = new Set();
-  for (const e of entries) for (const n of etymologyNames(e)) onPage.add(`${e.headword}\u0000${n}`);
-  const missing = [];
-  const otherTone = [];
-  for (const d of danglingAnchors) {
-    (onPage.has(`${pageOf(d.form)}\u0000${d.anchor}`) ? otherTone : missing).push(d);
-  }
-  return { missing, otherTone };
 }
 
 /**
@@ -128,7 +106,7 @@ const shown = (list, render, max = 20) => [
 ];
 
 /** The scorecard and the list, as Markdown lines for the refresh summary. */
-export function renderScorecard({ score, previous, duplicates, names, addresses, sizeWarning }) {
+export function renderScorecard({ score, previous, duplicates, missingNames, otherTones, addresses, sizeWarning }) {
   const lines = ['', '### Scorecard', ''];
   if (previous) {
     lines.push(`| | ${previous.release} | Now | Change |`, '|---|---:|---:|---:|');
@@ -146,19 +124,19 @@ export function renderScorecard({ score, previous, duplicates, names, addresses,
     found.push(`- **Entered twice** (${duplicates.length})`);
     found.push(...shown(duplicates, (g) => g.map((e) => e.path || e.id).join(' and ')));
   }
-  if (names.missing.length) {
-    found.push(`- **Points at an etymology name the page does not have** (${names.missing.length})`);
-    found.push(...shown(names.missing, (d) => `${d.page}: “${d.anchor}” on ${d.form}`));
+  if (missingNames.length) {
+    found.push(`- **Points at an etymology name the page does not have** (${missingNames.length})`);
+    found.push(...shown(missingNames, (d) => `${d.page}: “${d.anchor}” on ${d.form}`));
   }
   if (addresses.length) {
     found.push(`- **New address to look at** (${addresses.length})`);
     found.push(...shown(addresses, (a) => `${a.address} - ${a.why}`));
   }
-  if (names.otherTone.length) {
-    found.push(
-      `- **Name is on the page, under other tone marks** (${names.otherTone.length}). ` +
-        'Fine on Wiktionary; the dictionary does not follow these yet.'
-    );
+  if (otherTones.length) {
+    // These links work. The question is whether the etymology's tone is right,
+    // so each is shown with both spellings for someone who knows the word.
+    found.push(`- **Tone in the etymology differs from the word it names** (${otherTones.length}). The link works; the tone may or may not be meant.`);
+    found.push(...shown(otherTones, (d) => `${d.page}: ${d.form}, but “${d.anchor}” is ${d.written.join(' or ')}`, 40));
   }
   lines.push('', '### Worth a look', '', ...(found.length ? found : ['Nothing found.']));
   return lines;

@@ -232,6 +232,29 @@ function buildAnchorTable(entries) {
   return table;
 }
 
+// The same names, keyed by the page they are written on. Wiktionary drops tone
+// marks when it forms a link, so {{com|yo|dì|id1=become}} opens the page "di"
+// and lands on the section named "become", whatever tone that word carries.
+// The table above cannot follow it there: the word is di, the compound writes
+// dì, and the tone marks disagree. The name decides the link, because an editor
+// chose it. The disagreement is still logged: it can be how the part sounds
+// inside the compound, or a wrong mark in the etymology, and only a person who
+// knows the word can say which.
+function buildPageAnchorTable(entries) {
+  const table = new Map(); // page title -> Map(anchor -> Set(entryId))
+  for (const entry of entries) {
+    const senseids = (entry.senses || []).flatMap((s) => s.senseid || []);
+    for (const name of [...etymologyNames(entry), ...senseids]) {
+      if (typeof name !== 'string' || !name) continue;
+      if (!table.has(entry.headword)) table.set(entry.headword, new Map());
+      const names = table.get(entry.headword);
+      if (!names.has(name)) names.set(name, new Set());
+      names.get(name).add(entry.id);
+    }
+  }
+  return table;
+}
+
 // The anchor each morpheme was pointed at, if any.
 //
 // Paired on (template name, form) rather than by re-deriving which templates
@@ -278,21 +301,43 @@ function anchorsForMorphemes(entry) {
 //
 // Recomputed here rather than trusting the upstream ordering, so the pick and
 // the claim we make about it always come from the same comparison.
-function annotateMorphemeConfidence(entries, byId, anchorTable, danglingLog) {
+function annotateMorphemeConfidence(entries, byId, anchorTable, danglingLog, otherToneLog) {
+  const pageAnchors = buildPageAnchorTable(entries);
   for (const entry of entries) {
     const anchors = anchorsForMorphemes(entry);
 
     for (const m of entry.etymologyMorphemes || []) {
       const ids = (m.entryIds || []).filter((id) => byId.has(id));
-      if (!ids.length) continue;
+      const anchor = anchors.get(m);
+      if (!ids.length && !anchor) continue;
 
       // 1. An explicit anchor, which is a statement rather than a guess.
-      const anchor = anchors.get(m);
       if (anchor) {
         m.anchor = anchor;
-        const named = anchorTable.get(`${m.form} ${anchor}`)
+        const holders = anchorTable.get(`${m.form} ${anchor}`)
           || anchorTable.get(`${(m.form || '').toLowerCase()} ${anchor}`);
-        const targets = named ? ids.filter((id) => named.has(id)) : [];
+        let targets = holders ? ids.filter((id) => holders.has(id)) : [];
+        if (!targets.length) {
+          // Not among the words spelled this way, so ask the page the link
+          // opens. The candidates are replaced, not added to: they were chosen
+          // by tone, and the name says it is none of them. Dìran's dì went to
+          // "to bind" where the editor had written "become". Prefixes are left
+          // out: they are shown as prefixes, not as links to a word.
+          const affix = /^-|-$/.test(m.form);
+          const onPage = affix ? null : pageAnchors.get(toneInsensitiveForm(m.form))?.get(anchor);
+          targets = onPage ? [...onPage].filter((id) => id !== entry.id) : [];
+          if (targets.length) {
+            m.entryIds = targets;
+            m.resolved = true;
+            otherToneLog.push({
+              entryId: entry.id,
+              page: entry.headword,
+              form: m.form,
+              anchor,
+              written: [...new Set(targets.map((id) => byId.get(id).canonicalForm.value))],
+            });
+          }
+        }
         if (targets.length === 1) {
           m.chosenEntryId = targets[0];
           m.chosenBy = 'anchor';
@@ -310,7 +355,7 @@ function annotateMorphemeConfidence(entries, byId, anchorTable, danglingLog) {
         // times over - gbà id=take, ẹjọ́ id=law, rò id=think, all correct, and
         // no {{etymid}} on any of the targets. It's a dead link on Wiktionary
         // and invisible there, so it gets reported rather than dropped.
-        danglingLog.push({ entryId: entry.id, page: entry.headword, form: m.form, anchor });
+        if (ids.length) danglingLog.push({ entryId: entry.id, page: entry.headword, form: m.form, anchor });
       }
 
       if (ids.length < 2) continue;
@@ -800,7 +845,8 @@ export function synthesizeRelationships(entries) {
   attachSiblings(entries);
   const anchorTable = buildAnchorTable(entries);
   const danglingAnchors = [];
-  annotateMorphemeConfidence(entries, byId, anchorTable, danglingAnchors);
+  const otherToneAnchors = [];
+  annotateMorphemeConfidence(entries, byId, anchorTable, danglingAnchors, otherToneAnchors);
   // After the reciprocal pass above, which is what makes the back-links exist,
   // and before attributeUsedIn, which files compounds by the meaning a morpheme
   // was resolved to - so a morpheme this settles is filed under the entry it
@@ -817,6 +863,7 @@ export function synthesizeRelationships(entries) {
     dialect,
     anchorTable,
     danglingAnchors,
+    otherToneAnchors,
     morphemesSettledByBackLink,
   };
 }

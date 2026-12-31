@@ -74,6 +74,6 @@ sequenceDiagram
 | Something needs a person's judgement | **"Dictionary changes" PR** | Pull requests |
 | Refresh stopped (test, ranking, ledger, download, flood) | **"Dictionary refresh needs you" issue**, updated each week, closed automatically when a run needs nothing | Issues |
 | Build summary | `build/refresh-summary.md` → the run's page | Actions run summary, and a comment on the "Dictionary changes" PR when one is open |
-| How much of a round of edits arrived, and likely slips in it | Scorecard against the last release (`data/scorecard.json`), and "Worth a look": words entered twice, links to a missing etymology name, new addresses that came out badly | Same summary. Never opens the issue or stops a build |
+| How much of a round of edits arrived, and likely slips in it | Scorecard against the last release (`data/scorecard.json`), and "Worth a look": words entered twice, links to a missing etymology name, etymologies whose tone differs from the word they name, new addresses that came out badly | Same summary. Never opens the issue or stops a build |
 
 The refresh rarely fails, so its log is rarely read. Anything that needs a person goes to the issue or the PR as well as the log ([L27](lessons.md#l27)). The issue was added after two refreshes stopped for two weeks without anyone noticing.
