@@ -2,9 +2,8 @@
 
 Candidate changes that would make the code more stable and easier to read, ranked by how much each protects. Every item comes from something measured or read while writing these docs. Nothing here is decided. Each row is a proposal with its evidence.
 
-Two findings are urgent:
+One finding is urgent:
 
-- **`entries.json` is at 929 of its 950 KB compressed budget** (build-20). The build fails when it crosses.
 - **A literal NUL character on line 749 of `relationships.mjs`**, used as a string separator, makes `grep` and `file` treat the file as binary, so searches skip it without saying so.
 
 Lessons are cited as L-numbers ([lessons.md](lessons.md)); tests as in [testing.md](testing.md).

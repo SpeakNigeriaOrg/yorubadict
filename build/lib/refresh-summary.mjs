@@ -24,9 +24,10 @@ export const SUMMARY_PATH = path.resolve(__dirname, '../refresh-summary.md');
  * @param {object[]} [s.newcomers]  no record yet: new, or a probable rename
  * @param {object[]} [s.drifted]    spelling changed, served at the old address
  * @param {object[]} [s.vanished]   entry gone, address redirected for now
+ * @param {string[]} [s.scorecard]  Markdown lines from scorecard.mjs
  * @param {string} [s.error]
  */
-export function writeRefreshSummary({ status, release, moves = [], newcomers = [], drifted = [], vanished = [], error }) {
+export function writeRefreshSummary({ status, release, moves = [], newcomers = [], drifted = [], vanished = [], scorecard = [], error }) {
   const lines = [];
   if (status === 'paused') {
     lines.push(
@@ -58,6 +59,8 @@ export function writeRefreshSummary({ status, release, moves = [], newcomers = [
     } else {
       lines.push('Nothing needs a person this week.');
     }
+    // Information only: it never decides whether the issue opens.
+    lines.push(...scorecard);
   }
   // Read by the workflow to decide whether the issue stays open. Invisible once
   // rendered, and more reliable than grepping the prose.

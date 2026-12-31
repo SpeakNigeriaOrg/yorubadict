@@ -76,7 +76,7 @@ flowchart TB
 
 | Container | Runtime | Entry points | Writes | Notes |
 |---|---|---|---|---|
-| **Build** | Node ≥ 18 (22 on Cloudflare via `.node-version`, 24 in CI), no npm dependencies | `npm run build` → `build/normalize.mjs` | `public/data/*`, `public/**/*.html`, `sitemap.xml`, `_redirects`, `build/validation-report.json`, `data/address-history.json`, `build/refresh-summary.md` | Never writes `data/url-slugs.json` ([L26](lessons.md#l26)) |
+| **Build** | Node ≥ 18 (22 on Cloudflare via `.node-version`, 24 in CI), no npm dependencies | `npm run build` → `build/normalize.mjs` | `public/data/*`, `public/**/*.html`, `sitemap.xml`, `_redirects`, `build/validation-report.json`, `data/address-history.json`, `data/scorecard.json`, `build/refresh-summary.md` | Never writes `data/url-slugs.json` ([L26](lessons.md#l26)) |
 | **Browser app** | Any modern browser; ES modules | `public/index.html` → `app.js` | — | Fetches `/data/entries.json` + `/data/search-index.json` *after* first paint ([L45](lessons.md#l45)); other data files when a page needs them |
 | **Service worker** | Browser | `public/sw.js` | Cache named after `version.json` | After one visit, entry pages work offline ([L42](lessons.md#l42)) |
 | **tools/slugs** | Python 3 (standard library; `propose.py`'s Batches route needs `anthropic`) + Node | `seed.py`, `propose.py`, `review.py`, `check.py`; `changes.mjs`, `rekey.mjs` | `data/url-slugs.json`; `work/` (ignored) | Python gets spelling groups from Node, so the grouping exists once ([L28](lessons.md#l28)) |

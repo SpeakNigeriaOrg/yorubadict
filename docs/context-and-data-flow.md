@@ -71,7 +71,7 @@ flowchart TB
 | kaikki-yoruba → yorubadict | Release `build-N`: `entries.json`, `metadata.json`, `dialect-synonyms.json`. yorubadict reads the first two | Fetched by redirect, not the API | [L21](lessons.md#l21), [L22](lessons.md#l22), [L24](lessons.md#l24) |
 | kaikki-yoruba → platform | The same release | The platform's own ingest | [L22](lessons.md#l22) |
 | yorubadict ↔ platform | `build/fixtures/search_agreement.json`, committed to both | By hand, when ranking changes | [L41](lessons.md#l41) |
-| refresh.yml → repo | `public/data/*`, `data/url-slugs.json` (renames), `data/address-history.json`, `build/validation-report.json` | One commit when the data changed | [L23](lessons.md#l23) |
+| refresh.yml → repo | `public/data/*`, `data/url-slugs.json` (renames), `data/address-history.json`, `data/scorecard.json`, `build/validation-report.json` | One commit when the data changed | [L23](lessons.md#l23) |
 | refresh.yml → maintainers | "Dictionary changes" PR; "Dictionary refresh needs you" issue | Only when a person is needed | [L27](lessons.md#l27) |
 | Maintainers → changes.yml | Edits to `tools/slugs/changes.md`, then merge | Merge is the sign-off | [L25](lessons.md#l25), [L26](lessons.md#l26) |
 | tools/wiktionary → Wiktionary | `{{etymid}}` names, `idN=` pointers | Confirmed per page; `put_throttle = 40` s between saves in the example config | [L31](lessons.md#l31)–[L37](lessons.md#l37) |

@@ -46,6 +46,10 @@ import { snapshot, wordsThatStoppedFitting } from './lib/continuity.mjs';
 import { attachAddresses, loadLedger, loadHistory, snapshotsFor, HISTORY_PATH } from './lib/slugs.mjs';
 import { prerender } from './lib/prerender.mjs';
 import { writeRefreshSummary } from './lib/refresh-summary.mjs';
+import {
+  doubtfulAddresses, duplicateEntries, loadScores, recordScore,
+  renderScorecard, saveScores, scoreOf, unfoundNames,
+} from './lib/scorecard.mjs';
 
 // Filled in as the build learns it, so a pause can still say which release it
 // was looking at.
@@ -158,12 +162,20 @@ function forBrowser(entry) {
   return out;
 }
 
-// What the two first-load artifacts are allowed to weigh, compressed the way a
-// host actually serves them. Both are fetched before the dictionary is usable, so
-// this is the number that decides how the site feels on a slow connection - and
-// it is invisible from the raw byte count, which is why it gets an assertion
-// rather than a log line. Failing the build is the same choice
-// assertBuildingBlocksAreUsable makes: better than shipping it and finding out.
+// What the two files behind search are allowed to weigh, compressed. When this
+// was written, every page waited for both. Word pages are now HTML files that
+// need neither, and the app asks for them only after the page has painted, so
+// what the number protects today is narrower: how long a first visit waits
+// before search answers, and how much of someone's data allowance it takes.
+// Every release costs a returning reader the same again.
+//
+// It is a comparison figure, not the download. This compresses at brotli's
+// highest setting; Cloudflare compresses on the fly at a lower one, and on
+// 2026-12-31 sent 1,773 KB for an entries.json that measures 932 here.
+//
+// So there are two lines. Ordinary growth crosses the first and is reported in
+// the refresh summary; only the second stops a build, because holding back a
+// week of dictionary is worse for a reader than a file 2% larger.
 //
 // entries.json measures 883 KB, up from 759 KB before sense-level relations - a
 // 125 KB rise, 16%, for 9,344 relation items on 3,337 entries where the artifact
@@ -181,7 +193,11 @@ function forBrowser(entry) {
 // English word its address is named after (+26 KB), which reaches 24 more entries across the 400
 // most common definition clauses. Set at 650 to leave the same kind of headroom the number it
 // replaced had.
-const MAX_BROTLI_KB = { 'entries.json': 950, 'search-index.json': 650 };
+//
+// entries.json raised from 950 to 1,000 on 2026-12-31, at 932 KB and 6,334
+// entries: room for several hundred more words, with 950 kept as the warning.
+const MAX_BROTLI_KB = { 'entries.json': 1000, 'search-index.json': 650 };
+const WARN_BROTLI_KB = { 'entries.json': 950, 'search-index.json': 620 };
 
 // Three documented search features are built entirely from sense-level relation lists: the
 // synonym tier, inherited English meanings, and mentioned-words.json. If the upstream release
@@ -209,6 +225,8 @@ function assertSenseRelationsArePresent(searchIndex) {
 }
 
 function assertShippedSizes(paths) {
+  const sizes = {};
+  const warnings = [];
   for (const p of paths) {
     const name = path.basename(p);
     const limit = MAX_BROTLI_KB[name];
@@ -220,13 +238,18 @@ function assertShippedSizes(paths) {
     if (kb > limit) {
       throw new Error(
         `${name} is ${kb.toFixed(1)} KB brotli, over its ${limit} KB budget. ` +
-          `It is fetched on first load, so this is what a slow connection pays. ` +
+          `Search waits for it on a first visit, so this is what a slow connection pays. ` +
           `Either trim what was just added, or raise MAX_BROTLI_KB in build/normalize.mjs ` +
           `with a note on what the extra weight buys.`
       );
     }
     console.log(`      ${name} ${kb.toFixed(1)} KB brotli (budget ${limit} KB)`);
+    sizes[name] = kb;
+    if (kb > WARN_BROTLI_KB[name]) {
+      warnings.push(`${name} is ${kb.toFixed(0)} KB compressed. The build stops at ${limit} KB.`);
+    }
   }
+  return { sizes, warning: warnings.join(' ') };
 }
 
 const outEntriesPath = path.join(rootDir, 'public', 'data', 'entries.json');
@@ -235,6 +258,7 @@ const outValidationPath = path.join(rootDir, 'build', 'validation-report.json');
 const outPublicValidationPath = path.join(rootDir, 'public', 'data', 'validation-report.json');
 const outBlocksPath = path.join(rootDir, 'public', 'data', 'building-blocks.json');
 const outTasksPath = path.join(rootDir, 'public', 'data', 'wiktionary-tasks.json');
+const scoresPath = path.join(rootDir, 'data', 'scorecard.json');
 const outMentionedPath = path.join(rootDir, 'public', 'data', 'mentioned-words.json');
 
 const blockOptions = {
@@ -429,7 +453,25 @@ async function main() {
   );
 
   const sizeOf = (p) => (statSync(p).size / 1024).toFixed(1);
-  assertShippedSizes([outEntriesPath, outIndexPath]);
+  const { sizes, warning: sizeWarning } = assertShippedSizes([outEntriesPath, outIndexPath]);
+
+  const score = {
+    release: kaikkiReleaseTag,
+    sourced: kaikkiSourceDate,
+    ...scoreOf({ entries: linkedEntries, tasks, dataFileKb: sizes['entries.json'] }),
+  };
+  // A local snapshot has no release to file its numbers under, so it is
+  // reported and not recorded.
+  const { records, previous } = recordScore(loadScores(scoresPath), score);
+  if (kaikkiReleaseTag) saveScores(scoresPath, records);
+  refresh.scorecard = renderScorecard({
+    score,
+    previous: kaikkiReleaseTag ? previous : null,
+    duplicates: duplicateEntries(linkedEntries),
+    names: unfoundNames(linkedEntries, danglingAnchors),
+    addresses: doubtfulAddresses(newcomers, new Map(linkedEntries.map((e) => [e.id, e]))),
+    sizeWarning,
+  });
 
   console.log('\nDone.');
   console.log(`  entries.json size  ${sizeOf(outEntriesPath)} KB`);

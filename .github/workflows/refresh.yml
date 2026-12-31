@@ -68,7 +68,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data build/validation-report.json data/url-slugs.json data/address-history.json
+          git add public/data build/validation-report.json data/url-slugs.json data/address-history.json data/scorecard.json
           if git diff --cached --quiet; then
             echo "No changes since last refresh - nothing to commit."
             exit 0
@@ -154,6 +154,11 @@ jobs:
           fi
           printf '\n[This run](%s)\n' "$RUN_URL" >> "$SUMMARY"
           cat "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"
+          # The run's page is rarely opened, so the scorecard and the list of
+          # likely slips also go where the week's decisions are being made.
+          if [ "$JOB_STATUS" = "success" ] && [ -n "$PR" ]; then
+            gh pr comment "$PR" --body-file "$SUMMARY" || true
+          fi
 
           OPEN=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
           if grep -q "needs-person: yes" "$SUMMARY"; then

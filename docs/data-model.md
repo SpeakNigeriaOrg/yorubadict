@@ -354,3 +354,4 @@ It is written by the build, committed by the refresh, and never read by the site
 | `public/data/version.json` | `{build, kaikkiReleaseTag, kaikkiSourceDate, entries}`; the service worker's cache name ([L42](lessons.md#l42)) |
 | `data/url-slugs.json` | The address ledger ([above](#the-address-ledger)) |
 | `data/address-history.json` | What vanished entries said ([above](#the-address-ledger)) |
+| `data/scorecard.json` | Five counts per release, one line each, written by the build and compared in the refresh summary |

@@ -58,7 +58,7 @@ sequenceDiagram
 | Relationships | An upstream field disappears | Floors fail the build (`assertSenseRelationsArePresent`) instead of shipping empty features | [L21](lessons.md#l21) |
 | Addresses | New words, renames, removals, respellings | Served safely and listed. The build stops only on a flood or a ledger contradiction | [L25](lessons.md#l25)–[L27](lessons.md#l27) |
 | Hand-written pages | A word a page links to by id has gone | Build fails on the real build (warns on a local file) | [L21](lessons.md#l21) |
-| Size budgets | `entries.json` > 950 KB or `search-index.json` > 650 KB brotli | Build fails, naming both fixes | [L21](lessons.md#l21) |
+| Size budgets | `entries.json` > 1,000 KB or `search-index.json` > 650 KB brotli | Build fails, naming both fixes. The summary warns first, at 950 and 620 | [L21](lessons.md#l21) |
 | Tests and checks | Resolution logic or ranking regressed | Job fails before committing; issue opens | [L41](lessons.md#l41) |
 | Entry count | Fewer than 5,000 | Refuses to commit | [L21](lessons.md#l21) |
 | Opening the PR | Actions not allowed to open PRs | Branch pushed anyway; the issue gets a compare link | [integrations](integrations.md#github) |
@@ -73,6 +73,7 @@ sequenceDiagram
 | Data changed, addresses settled themselves | Refresh commit | `git log` |
 | Something needs a person's judgement | **"Dictionary changes" PR** | Pull requests |
 | Refresh stopped (test, ranking, ledger, download, flood) | **"Dictionary refresh needs you" issue**, updated each week, closed automatically when a run needs nothing | Issues |
-| Build summary | `build/refresh-summary.md` → the run's page | Actions run summary |
+| Build summary | `build/refresh-summary.md` → the run's page | Actions run summary, and a comment on the "Dictionary changes" PR when one is open |
+| How much of a round of edits arrived, and likely slips in it | Scorecard against the last release (`data/scorecard.json`), and "Worth a look": words entered twice, links to a missing etymology name, new addresses that came out badly | Same summary. Never opens the issue or stops a build |
 
 The refresh rarely fails, so its log is rarely read. Anything that needs a person goes to the issue or the PR as well as the log ([L27](lessons.md#l27)). The issue was added after two refreshes stopped for two weeks without anyone noticing.
