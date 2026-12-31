@@ -256,7 +256,7 @@ Everything is already live in a safe form - nothing is broken while this waits.
       NEW WORD · jagun · noun · live at /yo/jagun/word
       says:  1. a title of a warrior
       same as: 
-      word: word
+      word: warrior-title
 
 ## /yo/jale/
 
@@ -320,7 +320,7 @@ Everything is already live in a safe form - nothing is broken while this waits.
       NEW WORD · kánjú · verb · live at /yo/kanju/hurry-2
       says:  1. to hurry, to be in haste
       same as: 
-      word: hurry-2
+      word:
 
 ## /yo/kawe/
 
@@ -433,7 +433,7 @@ Everything is already live in a safe form - nothing is broken while this waits.
       says:  1. to carry a chamber pot
              2. to lose, to come "dead last" or finish last place in a race or contest
       same as: 
-      word: carry-a-chamber
+      word: carry-a-chamber-pot
 
 ## /yo/rubo/
 
