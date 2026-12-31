@@ -3157,6 +3157,17 @@
       "word": "habakkuk",
       "written": "Hábákúkù"
     },
+    "en-Halowiini-yo-name-BJVmtrEt": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "name",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "halowiini",
+      "word": "halloween",
+      "written": "Halowíìnì"
+    },
     "en-I-yo-character-CPhLBG1q": {
       "approved": false,
       "etymologyNumber": null,
@@ -4609,6 +4620,17 @@
       "spelling": "kasimu",
       "word": "qasim",
       "written": "Kàsímù"
+    },
+    "en-Kayode-yo-name-KKhdi6Mx": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "name",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "kayode",
+      "word": "joy-has-arrived",
+      "written": "Kayọ̀dé"
     },
     "en-Keresimesi-yo-noun-oJlI6PYI": {
       "approved": false,
@@ -7635,6 +7657,28 @@
       "word": "europe",
       "written": "Yúróòpù"
     },
+    "en-a--yo-prefix-am4vDBkF": {
+      "approved": true,
+      "etymologyNumber": "2",
+      "pos": "prefix",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "a",
+      "word": "nominalizing-prefix",
+      "written": "à-"
+    },
+    "en-a--yo-prefix-bHS6OTlI": {
+      "approved": true,
+      "etymologyNumber": "1",
+      "pos": "prefix",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "a",
+      "word": "agent-prefix",
+      "written": "a-"
+    },
     "en-a-yo-character-9n~aNY1j": {
       "approved": false,
       "etymologyNumber": "1",
@@ -8845,6 +8889,17 @@
       "word": "solitary-fight",
       "written": "àdájà"
     },
+    "en-adajọ-yo-noun-EOhsZRTU": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "adajo",
+      "word": "judge",
+      "written": "adájọ́"
+    },
     "en-adan-yo-noun-ZljiIYvE": {
       "approved": false,
       "etymologyNumber": null,
@@ -9130,6 +9185,17 @@
       "spelling": "aderupoko",
       "word": "vehicle-overloader",
       "written": "adẹ́rùpọkọ̀"
+    },
+    "en-adẹtẹ-yo-noun-H2-7O2Fk": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "adete",
+      "word": "leper",
+      "written": "adẹ́tẹ̀"
     },
     "en-adịn-yo-noun-~jv2Ix9C": {
       "approved": false,
@@ -11110,6 +11176,17 @@
       "spelling": "ailee",
       "word": "broom",
       "written": "àílèé"
+    },
+    "en-aini-yo-noun-n4hhhu7a": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "aini",
+      "word": "need",
+      "written": "àìní"
     },
     "en-ainisuuru-yo-noun-6KDqerOg": {
       "approved": false,
@@ -18244,6 +18321,17 @@
       "word": "cover",
       "written": "bora"
     },
+    "en-bori-yo-verb-NeEpI2ve": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "bori",
+      "word": "overcome",
+      "written": "borí"
+    },
     "en-boya-yo-adv-it3E3KWB": {
       "approved": false,
       "etymologyNumber": null,
@@ -18254,6 +18342,17 @@
       "spelling": "boya",
       "word": "perhaps",
       "written": "bóyá"
+    },
+    "en-bu-yo-verb-vbTsazDw": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "bu",
+      "word": "take-out",
+      "written": "bù"
     },
     "en-buaya-yo-verb-m6R8Ut56": {
       "approved": false,
@@ -19215,6 +19314,17 @@
       "word": "age",
       "written": "dàgbà"
     },
+    "en-dahun-yo-verb-4CGpjhcY": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "dahun",
+      "word": "answer",
+      "written": "dáhùn"
+    },
     "en-daji-yo-noun-ke0u8V7u": {
       "approved": false,
       "etymologyNumber": null,
@@ -19258,6 +19368,28 @@
       "spelling": "daju",
       "word": "heartless",
       "written": "dájú"
+    },
+    "en-dajọ-yo-verb-7VVyg97D": {
+      "approved": true,
+      "etymologyNumber": "1",
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "dajo",
+      "word": "judge",
+      "written": "dájọ́"
+    },
+    "en-dajọ-yo-verb-kRUfxeyt": {
+      "approved": true,
+      "etymologyNumber": "2",
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "dajo",
+      "word": "set-a-date",
+      "written": "dájọ́"
     },
     "en-dakun-yo-intj-yo:please": {
       "approved": false,
@@ -20281,6 +20413,17 @@
       "word": "wait",
       "written": "dúó"
     },
+    "en-dupẹ-yo-verb-rIftVBTd": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "dupe",
+      "word": "give-thanks",
+      "written": "dúpẹ́"
+    },
     "en-duro-yo-verb-g4ppckIk": {
       "approved": false,
       "etymologyNumber": null,
@@ -20379,6 +20522,17 @@
       "spelling": "den",
       "word": "fry",
       "written": "dẹ́n"
+    },
+    "en-dẹtẹ-yo-verb-m8XK8FKQ": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "dete",
+      "word": "leprous",
+      "written": "dẹ́tẹ̀"
     },
     "en-dọ-yo-verb-H2jBgJHn": {
       "approved": false,
@@ -20500,6 +20654,17 @@
       "spelling": "e-si",
       "word": "who",
       "written": "è sí"
+    },
+    "en-ebi-yo-noun-W6uk-5QV": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "ebi",
+      "word": "hunger",
+      "written": "ebi"
     },
     "en-ebi_n_pa_mi-yo-phrase-EYva9dGn": {
       "approved": false,
@@ -24373,6 +24538,17 @@
       "word": "full",
       "written": "fọ́fọ́"
     },
+    "en-fọju-yo-verb-QScEeJJl": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "foju",
+      "word": "blind",
+      "written": "fọ́jú"
+    },
     "en-fọn-yo-verb-5q0aArTg": {
       "approved": false,
       "etymologyNumber": "5",
@@ -25168,6 +25344,17 @@
       "source": "model",
       "spelling": "gbe",
       "word": "carry",
+      "written": "gbé"
+    },
+    "en-gbe-yo-verb-j5~Yt95l": {
+      "approved": true,
+      "etymologyNumber": "8",
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "gbe",
+      "word": "perish",
       "written": "gbé"
     },
     "en-gbe-yo-verb-mATMgAz~": {
@@ -26770,6 +26957,17 @@
       "word": "hefty",
       "written": "gọ́lọ́míṣọ́"
     },
+    "en-gọlọmiṣọ-yo-noun-Omx-GUFt2": {
+      "approved": true,
+      "etymologyNumber": "3",
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "golomiso",
+      "word": "clumsily-tall",
+      "written": "gọ́lọ́míṣọ́"
+    },
     "en-gọmbọ-yo-noun-c41K9qCy": {
       "approved": false,
       "etymologyNumber": null,
@@ -28013,6 +28211,17 @@
       "word": "papaya",
       "written": "ìbẹ́pẹ"
     },
+    "en-ibẹru-yo-noun-WNVOfHVT": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "iberu",
+      "word": "fear",
+      "written": "ìbẹ̀rù"
+    },
     "en-ibẹrẹ-yo-noun-WtG0XxFp": {
       "approved": false,
       "etymologyNumber": null,
@@ -28243,6 +28452,17 @@
       "spelling": "idaji",
       "word": "dawn",
       "written": "ìdájí"
+    },
+    "en-idajọ-yo-noun-ozcF7cr0": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "idajo",
+      "word": "judgment",
+      "written": "ìdájọ́"
     },
     "en-idalẹ-yo-noun-mH-LW13q": {
       "approved": false,
@@ -29871,6 +30091,17 @@
       "spelling": "ijokoo",
       "word": "seat",
       "written": "ìjókòó"
+    },
+    "en-ijoye-yo-noun-k5p-3Nw7": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "ijoye",
+      "word": "chief",
+      "written": "ìjòyè"
     },
     "en-iju-yo-noun-9P9ou1Mf": {
       "approved": false,
@@ -32875,6 +33106,17 @@
       "word": "log",
       "written": "ìtì"
     },
+    "en-itiju-yo-noun-xm53NbXb": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "itiju",
+      "word": "shame",
+      "written": "ìtìjú"
+    },
     "en-itosi-yo-noun-DeSwWSev": {
       "approved": false,
       "etymologyNumber": null,
@@ -34112,6 +34354,17 @@
       "word": "copy",
       "written": "ìṣẹ̀dà"
     },
+    "en-iṣẹgun-yo-noun-xIIspmrT": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "isegun",
+      "word": "victory",
+      "written": "ìṣẹ́gun"
+    },
     "en-iṣẹju-aaya-yo-noun-FjZ6rLZ6": {
       "approved": false,
       "etymologyNumber": null,
@@ -34409,6 +34662,28 @@
       "word": "jatropha",
       "written": "jàgùdà"
     },
+    "en-jagun-yo-noun-pTsCNsoA": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "noun",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "jagun",
+      "word": "warrior-title",
+      "written": "jagun"
+    },
+    "en-jagun-yo-verb-pfcLzp8p": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "jagun",
+      "word": "fight-a-war",
+      "written": "jagun"
+    },
     "en-jagunjagun-yo-noun-~wduxwWD": {
       "approved": false,
       "etymologyNumber": null,
@@ -34419,6 +34694,17 @@
       "spelling": "jagunjagun",
       "word": "warrior",
       "written": "jagunjagun"
+    },
+    "en-jale-yo-verb-DYzCk-cB": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "jale",
+      "word": "steal",
+      "written": "jalè"
     },
     "en-jamba-yo-noun-ndGx1ADI": {
       "approved": false,
@@ -34783,6 +35069,17 @@
       "word": "spin",
       "written": "jó bí òkòtó"
     },
+    "en-jogun-yo-verb-Qjd~UyoK": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "jogun",
+      "word": "inherit",
+      "written": "jogún"
+    },
     "en-joko-yo-verb-K3CbZ5V1": {
       "approved": false,
       "etymologyNumber": null,
@@ -34848,6 +35145,17 @@
       "spelling": "jomijoke",
       "word": "amphibian",
       "written": "jomijòkè"
+    },
+    "en-joye-yo-verb-PKYopSsR": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "joye",
+      "word": "take-a-title",
+      "written": "joyè"
     },
     "en-ju-yo-verb-47MSqiNf": {
       "approved": false,
@@ -35156,6 +35464,17 @@
       "spelling": "jo",
       "word": "resemble",
       "written": "jọ"
+    },
+    "en-jọba-yo-verb-QJwTgdV4": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "joba",
+      "word": "reign",
+      "written": "jọba"
     },
     "en-jọwọ-yo-intj-VszE3PyW": {
       "approved": true,
@@ -35586,6 +35905,17 @@
       "word": "one",
       "written": "kan"
     },
+    "en-kan-yo-verb-3lzkqwfD": {
+      "approved": true,
+      "etymologyNumber": "5",
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "kan",
+      "word": "be-pressed",
+      "written": "kán"
+    },
     "en-kan-yo-verb-ka3~0l2x": {
       "approved": false,
       "etymologyNumber": "2",
@@ -35596,6 +35926,17 @@
       "spelling": "kan",
       "word": "touch",
       "written": "kàn"
+    },
+    "en-kan-yo-verb-s1-KcPz~": {
+      "approved": true,
+      "etymologyNumber": "4",
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "kan",
+      "word": "drip",
+      "written": "kán"
     },
     "en-kan-yo-verb-uvkE5ojw": {
       "approved": false,
@@ -35629,6 +35970,29 @@
       "spelling": "kanga",
       "word": "well",
       "written": "kànga"
+    },
+    "en-kanju-yo-verb-kGL0~ah9": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "kanju",
+      "word": "hurry",
+      "written": "kánjú"
+    },
+    "en-kanju-yo-verb-kGL0~ah91": {
+      "approved": false,
+      "deferred": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": true,
+      "retired": [],
+      "source": "rule",
+      "spelling": "kanju",
+      "word": "hurry-2",
+      "written": "kánjú"
     },
     "en-kanka-yo-noun-dWCnqxYp": {
       "approved": false,
@@ -35926,6 +36290,17 @@
       "spelling": "katidira",
       "word": "cathedral",
       "written": "kàtídírà"
+    },
+    "en-kawe-yo-verb-OQnC8LFq": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "kawe",
+      "word": "read",
+      "written": "kàwé"
     },
     "en-kawọboju-kokoro-yo-noun-x3U5U6Ez": {
       "approved": false,
@@ -37038,6 +37413,17 @@
       "word": "club",
       "written": "kùmọ̀"
     },
+    "en-kun-yo-verb-LAue6q1R": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "kun",
+      "word": "full",
+      "written": "kún"
+    },
     "en-kuna-yo-verb-sQ6I0yj1": {
       "approved": false,
       "etymologyNumber": null,
@@ -37334,6 +37720,17 @@
       "spelling": "kuuse",
       "word": "well-done",
       "written": "kúuṣẹ́"
+    },
+    "en-kẹ-yo-verb-s5DCtFkC": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "ke",
+      "word": "care-for",
+      "written": "kẹ́"
     },
     "en-kẹfa-yo-adj-7~qmjSjf": {
       "approved": false,
@@ -37934,6 +38331,17 @@
       "word": "lick",
       "written": "lá"
     },
+    "en-la-yo-verb-hrgYSztb": {
+      "approved": true,
+      "etymologyNumber": "8",
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "la",
+      "word": "big",
+      "written": "lá"
+    },
     "en-la-yo-verb-j5oazhY0": {
       "approved": false,
       "etymologyNumber": "3",
@@ -38191,6 +38599,17 @@
       "spelling": "lafun",
       "word": "cassava-flour",
       "written": "láfún"
+    },
+    "en-lagbara-yo-verb-kFHtNhZS": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "lagbara",
+      "word": "strong",
+      "written": "lágbára"
     },
     "en-lagbedemeji-yo-prep-QRcG3pxC": {
       "approved": false,
@@ -40760,6 +41179,17 @@
       "word": "ten",
       "written": "mẹ́wẹ̀ẹ̀wàá"
     },
+    "en-mọ-yo-prep-4TaOiePl": {
+      "approved": true,
+      "etymologyNumber": "5",
+      "pos": "prep",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "mo",
+      "word": "towards",
+      "written": "mọ́"
+    },
     "en-mọ-yo-verb-23VEjFas": {
       "approved": false,
       "etymologyNumber": "4",
@@ -42410,9 +42840,10 @@
       "word": "size",
       "written": "òdu"
     },
-    "en-odu-yo-noun-usgI-G7R": {
+    "en-odu-yo-noun-~hsjElKd": {
       "approved": false,
       "etymologyNumber": "4",
+      "formerly": "en-odu-yo-noun-usgI-G7R",
       "pos": "noun",
       "provisional": false,
       "retired": [],
@@ -49070,6 +49501,39 @@
       "word": "roar",
       "written": "ramúramù"
     },
+    "en-ran-yo-verb-7xOohM4t": {
+      "approved": true,
+      "etymologyNumber": "3",
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "ran",
+      "word": "spin",
+      "written": "ran"
+    },
+    "en-ran-yo-verb-FAfCL2Jv": {
+      "approved": true,
+      "etymologyNumber": "2",
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "ran",
+      "word": "spread",
+      "written": "ràn"
+    },
+    "en-ran-yo-verb-ism9atY2": {
+      "approved": true,
+      "etymologyNumber": "1",
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "ran",
+      "word": "send",
+      "written": "rán"
+    },
     "en-ran_lọwọ-yo-verb--ro3vppa": {
       "approved": false,
       "etymologyNumber": null,
@@ -49686,6 +50150,17 @@
       "word": "encounter",
       "written": "rójú"
     },
+    "en-ronu-yo-verb-QOMY0ilC": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "ronu",
+      "word": "think",
+      "written": "ronú"
+    },
     "en-ronupiwada-yo-verb-omvjRO0T": {
       "approved": false,
       "etymologyNumber": null,
@@ -49729,6 +50204,28 @@
       "spelling": "rore",
       "word": "acne",
       "written": "rorẹ́"
+    },
+    "en-ru_poo-yo-verb-N9P0PGKR": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "ru-poo",
+      "word": "carry-a-chamber-pot",
+      "written": "rù póò"
+    },
+    "en-rubọ-yo-verb-Kix7PeUh": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "rubo",
+      "word": "sacrifice",
+      "written": "rúbọ"
     },
     "en-run-yo-verb-ScO14v39": {
       "approved": false,
@@ -51819,6 +52316,17 @@
       "spelling": "tii",
       "word": "tea",
       "written": "tíì"
+    },
+    "en-tiju-yo-verb-U7vw9AL4": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "tiju",
+      "word": "ashamed",
+      "written": "tijú"
     },
     "en-timitimi-yo-noun-tj78nWYQ": {
       "approved": false,
@@ -54932,6 +55440,17 @@
       "spelling": "yama",
       "word": "west",
       "written": "yámà"
+    },
+    "en-yan-yo-verb-yU5sneCK": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "yan",
+      "word": "choose",
+      "written": "yàn"
     },
     "en-yanana-yo-verb-jNSpQ-6z": {
       "approved": false,
@@ -58842,6 +59361,17 @@
       "spelling": "segi",
       "word": "blue-glass-coral",
       "written": "ṣẹ̀gi"
+    },
+    "en-ṣẹgun-yo-verb-vrg4DZs4": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "verb",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "segun",
+      "word": "conquer",
+      "written": "ṣẹ́gun"
     },
     "en-ṣẹju-yo-verb-V10v1djo": {
       "approved": false,
@@ -64925,6 +65455,17 @@
       "spelling": "odun-ijesu",
       "word": "festival-celebrating",
       "written": "ọdún Ìjẹṣu"
+    },
+    "en-ọdun_Kekere-yo-name-oJlI6PYI": {
+      "approved": true,
+      "etymologyNumber": null,
+      "pos": "name",
+      "provisional": false,
+      "retired": [],
+      "source": "hand",
+      "spelling": "odun-kekere",
+      "word": "christmas",
+      "written": "ọdún Kékeré"
     },
     "en-ọdun_Ọlọjọ-yo-name-GsiUg7gX": {
       "approved": false,
