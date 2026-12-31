@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T06:27:22.427Z",
+  "generatedAt": "2026-12-31T01:24:25.665Z",
   "totalEntries": 6334,
   "parseErrors": [],
   "inferredCanonicalForms": [
@@ -45820,8 +45820,8 @@
       "confidence": "certain",
       "why": "These words arrived from Wiktionary after the address ledger was last written, so the second half of each address was picked by a rule rather than read by a person. The pages work and are served, but they are held back from the sitemap, because the name is expected to change and a page that moves after it has been indexed is the problem the ledger exists to prevent. Until they are named they are the only addresses on the site nobody has looked at.",
       "fix": "Run  python3 tools/slugs/seed.py  then  python3 tools/slugs/review.py  , read the proposed name for each word and correct it where the rule guessed badly. Naming one does not mint a redirect, so there is no cost to changing it now and a real cost to changing it later.",
-      "count": 53,
-      "pageCount": 49,
+      "count": 50,
+      "pageCount": 46,
       "pages": [
         {
           "page": "Halowíìnì",
@@ -45841,16 +45841,6 @@
           ],
           "details": [
             "/yo/kayode/joy-has-arrived — named by the definition rule"
-          ]
-        },
-        {
-          "page": "Máàsì",
-          "editUrl": "https://en.wiktionary.org/wiki/M%C3%A1%C3%A0s%C3%AC#Yoruba",
-          "entryIds": [
-            "en-Maasi-yo-name-U2Y9bRbG"
-          ],
-          "details": [
-            "/yo/maasi/marx — named by an etymid from Wiktionary"
           ]
         },
         {
@@ -46006,16 +45996,6 @@
           ]
         },
         {
-          "page": "ìborí",
-          "editUrl": "https://en.wiktionary.org/wiki/%C3%ACbor%C3%AD#Yoruba",
-          "entryIds": [
-            "en-ibori-yo-noun-MTIf3H2n"
-          ],
-          "details": [
-            "/yo/ibori/scarf — named by the definition rule"
-          ]
-        },
-        {
           "page": "ìbẹ̀rù",
           "editUrl": "https://en.wiktionary.org/wiki/%C3%ACb%E1%BA%B9%CC%80r%C3%B9#Yoruba",
           "entryIds": [
@@ -46033,16 +46013,6 @@
           ],
           "details": [
             "/yo/idajo/judgment — named by the definition rule"
-          ]
-        },
-        {
-          "page": "ìfojú-máàsì-wò",
-          "editUrl": "https://en.wiktionary.org/wiki/%C3%ACfoj%C3%BA-m%C3%A1%C3%A0s%C3%AC-w%C3%B2#Yoruba",
-          "entryIds": [
-            "en-ifoju-maasi-wo-yo-noun-T8uduM16"
-          ],
-          "details": [
-            "/yo/ifoju-maasi-wo/marxism — named by the definition rule"
           ]
         },
         {
@@ -53153,21 +53123,21 @@
   ],
   "summary": {
     "byEffort": {
-      "easy": 87,
+      "easy": 84,
       "mechanical": 213,
       "expertise": 4215,
       "info": 3734
     },
     "byTarget": {
-      "pipeline": 53,
+      "pipeline": 50,
       "wiktionary": 8196
     },
     "byConfidence": {
-      "certain": 8154,
+      "certain": 8151,
       "needs-checking": 95
     },
-    "actionable": 4515,
-    "easyWins": 87
+    "actionable": 4512,
+    "easyWins": 84
   },
   "kaikkiSourceDate": "2026-12-29",
   "kaikkiReleaseTag": "build-35",
